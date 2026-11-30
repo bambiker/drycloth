@@ -12,6 +12,8 @@ const { languages } = require('../scripts/build-lang.js');
 const root = path.join(__dirname, '..');
 const allLanguages = ['en'].concat(Object.keys(languages));
 const pageOf = lang => lang === 'en' ? '/' : `/${lang}/`;
+// the lang attribute of a page: zh is zh-CN and zh-tw is zh-TW
+const htmlLangOf = lang => (languages[lang] && languages[lang].htmlLang) || lang;
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
                 '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 let server, base, browser;
@@ -121,7 +123,7 @@ test('the language menu leads from every page to every language', async () => {
     const to = allLanguages[(i + 1) % allLanguages.length];
     await page.click(`.lang[data-lang="${to}"]`);
     await page.waitForURL(base + pageOf(to));
-    assert.equal((await language(page)).lang, to, `from ${from} to ${to}`);
+    assert.equal((await language(page)).lang, htmlLangOf(to), `from ${from} to ${to}`);
   }
   // a click outside closes the menu
   await page.click('.langs summary');
@@ -628,7 +630,9 @@ for (const [lang, duration] of [
   ['de', '6 Stunden und 55 Minuten'], ['it', '6 ore e 55 minuti'], ['es', '6 horas y 55 minutos'], ['pt', '6 horas e 55 minutos'],
   ['fr', '6 heures et 55 minutes'], ['ja', '6時間55分'], ['pl', '6 godzin i 55 minut'], ['el', '6 ώρες και 55 λεπτά'],
   ['tr', '6 saat 55 dakika'], ['ar', '6 ساعات و55 دقيقة'], ['tl', '6 oras at 55 minuto'], ['hi', '6 घंटे 55 मिनट'],
-  ['id', '6 jam 55 menit'],
+  ['id', '6 jam 55 menit'], ['vi', '6 giờ 55 phút'], ['th', '6 ชั่วโมง 55 นาที'], ['nl', '6 uur en 55 minuten'],
+  ['zh', '6小时55分钟'], ['zh-tw', '6小時55分鐘'], ['ru', '6 часов и 55 минут'], ['uk', '6 годин і 55 хвилин'],
+  ['ko', '6시간 55분'], ['ur', '6 گھنٹے اور 55 منٹ'], ['bn', '6 ঘণ্টা 55 মিনিট'],
 ]) {
   const { title, heading } = texts.translations[lang];
   test(`/${lang}/ is in its language, in Celsius, and the calculator works`, async () => {
@@ -640,14 +644,14 @@ for (const [lang, duration] of [
     await page.route(url => !url.href.startsWith(base), route => route.abort());
     await page.goto(base + `/${lang}/`);
     const l = await language(page);
-    assert.equal(l.lang, lang);
+    assert.equal(l.lang, htmlLangOf(lang));
     assert.equal(l.dir, languages[lang].dir);
     assert.equal(l.title, title);
     assert.equal(l.heading, heading);
     assert.equal(await page.textContent('#temp-unit'), '°C');
     assert.equal(await page.getAttribute('link[rel=canonical]', 'href'), `https://bambiker.github.io/drycloth/${lang}/`);
     assert.equal(await page.getAttribute('meta[property="og:image"]', 'content'), `https://bambiker.github.io/drycloth/share-${lang}.png`);
-    assert.equal(await page.locator('link[rel=alternate][hreflang]').count(), allLanguages.length + 1);
+    assert.equal(await page.locator('link[rel=alternate][hreflang]').count(), allLanguages.length + 2); // and x-default, and zh-HK for the Traditional Chinese page
     // the contact form is the English one
     assert.equal(await page.getAttribute('[data-i18n="contact"]', 'href'), 'https://forms.gle/1oiFPe4BZNYsyZLv7');
     await page.fill('#temp', '25');

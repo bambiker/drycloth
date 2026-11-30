@@ -450,8 +450,12 @@ function formatDuration(hours) {
       return parts.join(" ו-");
    }
    var lang = currentLang();
-   if (lang === "ja") {
-      return (h > 0 ? h + "時間" : "") + (m > 0 ? m + "分" : "");
+   // Japanese, Chinese and Korean: "3時間25分", "3小时25分钟", "3시간 25분"
+   var cjk = {ja: ["時間", "分", ""], zh: ["小时", "分钟", ""], "zh-tw": ["小時", "分鐘", ""], ko: ["시간", "분", " "]}[lang];
+   if (cjk) {
+      if (h > 0) {parts.push(h + cjk[0]);}
+      if (m > 0) {parts.push(m + cjk[1]);}
+      return parts.join(cjk[2]);
    }
    if (lang === "ar") {
       if (h === 1) {parts.push("ساعة واحدة");}
@@ -459,6 +463,14 @@ function formatDuration(hours) {
       else if (h > 0) {parts.push(h + (h <= 10 ? " ساعات" : " ساعة"));}
       if (m > 0) {parts.push(m + (m <= 10 ? " دقائق" : " دقيقة"));}
       return parts.join(" و");
+   }
+   // Russian and Ukrainian: 1, 21 час; 2-4, 22-24 часа; 5-20 часов. The minutes are multiples of 5, so always "минут"
+   var slavic = {ru: ["час", "часа", "часов", "минут", " и "], uk: ["година", "години", "годин", "хвилин", " і "]}[lang];
+   if (slavic) {
+      var ones = h % 10, tens = h % 100;
+      if (h > 0) {parts.push(h + " " + (ones === 1 && tens !== 11 ? slavic[0] : ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? slavic[1] : slavic[2]));}
+      if (m > 0) {parts.push(m + " " + slavic[3]);}
+      return parts.join(slavic[4]);
    }
    if (lang === "pl") {
       var few = h % 10 >= 2 && h % 10 <= 4 && (h % 100 < 12 || h % 100 > 14);
@@ -478,7 +490,12 @@ function formatDuration(hours) {
       tr: ["saat", "saat", "dakika", " "],
       tl: ["oras", "oras", "minuto", " at "],
       hi: ["घंटा", "घंटे", "मिनट", " "],
-      id: ["jam", "jam", "menit", " "]
+      id: ["jam", "jam", "menit", " "],
+      vi: ["giờ", "giờ", "phút", " "],
+      th: ["ชั่วโมง", "ชั่วโมง", "นาที", " "],
+      nl: ["uur", "uur", "minuten", " en "],
+      ur: ["گھنٹہ", "گھنٹے", "منٹ", " اور "],
+      bn: ["ঘণ্টা", "ঘণ্টা", "মিনিট", " "]
    }[lang] || ["hour", "hours", "minutes", " and "];
    if (h > 0) {parts.push(h + " " + (h === 1 ? words[0] : words[1]));}
    if (m > 0) {parts.push(m + " " + words[2]);}
@@ -493,7 +510,9 @@ function formatTime(date) {
    }
    var locale = {he: "he-IL", de: "de-DE", it: "it-IT", es: "es-ES", pt: "pt-BR", fr: "fr-FR", ja: "ja-JP",
                  pl: "pl-PL", el: "el-GR", tr: "tr-TR", ar: "ar-u-nu-latn",
-                 tl: "fil-PH", hi: "hi-IN-u-nu-latn", id: "id-ID"}[currentLang()] || [];
+                 tl: "fil-PH", hi: "hi-IN-u-nu-latn", id: "id-ID",
+                 vi: "vi-VN", th: "th-TH-u-ca-gregory-nu-latn", nl: "nl-NL", zh: "zh-CN", "zh-tw": "zh-TW", ru: "ru-RU", uk: "uk-UA",
+                 ko: "ko-KR", ur: "ur-PK-u-nu-latn", bn: "bn-BD-u-nu-latn"}[currentLang()] || [];
    return date.toLocaleString(locale, options);
 }
 
