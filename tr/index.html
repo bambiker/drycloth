@@ -25,14 +25,25 @@
   <link rel="alternate" hreflang="es" href="https://bambiker.github.io/drycloth/es/">
   <link rel="alternate" hreflang="pt" href="https://bambiker.github.io/drycloth/pt/">
   <link rel="alternate" hreflang="fr" href="https://bambiker.github.io/drycloth/fr/">
-  <link rel="alternate" hreflang="ja" href="https://bambiker.github.io/drycloth/ja/">
+  <link rel="alternate" hreflang="nl" href="https://bambiker.github.io/drycloth/nl/">
   <link rel="alternate" hreflang="pl" href="https://bambiker.github.io/drycloth/pl/">
   <link rel="alternate" hreflang="el" href="https://bambiker.github.io/drycloth/el/">
   <link rel="alternate" hreflang="tr" href="https://bambiker.github.io/drycloth/tr/">
+  <link rel="alternate" hreflang="ru" href="https://bambiker.github.io/drycloth/ru/">
+  <link rel="alternate" hreflang="uk" href="https://bambiker.github.io/drycloth/uk/">
   <link rel="alternate" hreflang="ar" href="https://bambiker.github.io/drycloth/ar/">
-  <link rel="alternate" hreflang="tl" href="https://bambiker.github.io/drycloth/tl/">
+  <link rel="alternate" hreflang="ur" href="https://bambiker.github.io/drycloth/ur/">
   <link rel="alternate" hreflang="hi" href="https://bambiker.github.io/drycloth/hi/">
+  <link rel="alternate" hreflang="bn" href="https://bambiker.github.io/drycloth/bn/">
+  <link rel="alternate" hreflang="th" href="https://bambiker.github.io/drycloth/th/">
+  <link rel="alternate" hreflang="vi" href="https://bambiker.github.io/drycloth/vi/">
   <link rel="alternate" hreflang="id" href="https://bambiker.github.io/drycloth/id/">
+  <link rel="alternate" hreflang="tl" href="https://bambiker.github.io/drycloth/tl/">
+  <link rel="alternate" hreflang="zh-CN" href="https://bambiker.github.io/drycloth/zh/">
+  <link rel="alternate" hreflang="zh-TW" href="https://bambiker.github.io/drycloth/zh-tw/">
+  <link rel="alternate" hreflang="ja" href="https://bambiker.github.io/drycloth/ja/">
+  <link rel="alternate" hreflang="ko" href="https://bambiker.github.io/drycloth/ko/">
+  <link rel="alternate" hreflang="zh-HK" href="https://bambiker.github.io/drycloth/zh-tw/">
   <link rel="alternate" hreflang="x-default" href="https://bambiker.github.io/drycloth/">
 
   <!-- preview when the link is shared (WhatsApp, Facebook, X...) -->
@@ -68,14 +79,24 @@
       "es",
       "pt",
       "fr",
-      "ja",
+      "nl",
       "pl",
       "el",
       "tr",
+      "ru",
+      "uk",
       "ar",
-      "tl",
+      "ur",
       "hi",
-      "id"
+      "bn",
+      "th",
+      "vi",
+      "id",
+      "tl",
+      "zh-CN",
+      "zh-TW",
+      "ja",
+      "ko"
     ],
     "isAccessibleForFree": true,
     "offers": {
@@ -248,7 +269,9 @@ a { color: var(--link); }
   text-align: center;
   /* room for the drawing: 82px above the card's overlap + the drawing's height */
   padding: 56px 16px calc(94px + var(--scene-height));
-  overflow: hidden;
+  /* clip only the sides: the language menu may open down over the calculator */
+  overflow-x: clip;
+  overflow-y: visible;
   /* the drawing is 800x110 and fills the width, so it grows with the width (up to 1160px wide)
      to show the clothes whole */
   --scene-height: clamp(120px, 13.8vw, 160px);
@@ -299,7 +322,9 @@ a { color: var(--link); }
   top: calc(100% + 6px);
   inset-inline-end: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(110px, 1fr));
+  grid-template-columns: repeat(2, minmax(110px, max-content));
+  width: max-content;
+  max-width: calc(100vw - 28px);
   gap: 2px;
   padding: 6px;
   border-radius: 14px;
@@ -658,14 +683,24 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
           <a class="lang" data-lang="es" href="../es/" hreflang="es" lang="es">Español</a>
           <a class="lang" data-lang="pt" href="../pt/" hreflang="pt" lang="pt">Português</a>
           <a class="lang" data-lang="fr" href="../fr/" hreflang="fr" lang="fr">Français</a>
-          <a class="lang" data-lang="ja" href="../ja/" hreflang="ja" lang="ja">日本語</a>
+          <a class="lang" data-lang="nl" href="../nl/" hreflang="nl" lang="nl">Nederlands</a>
           <a class="lang" data-lang="pl" href="../pl/" hreflang="pl" lang="pl">Polski</a>
           <a class="lang" data-lang="el" href="../el/" hreflang="el" lang="el">Ελληνικά</a>
           <a class="lang" data-lang="tr" href="./" hreflang="tr" lang="tr" aria-current="page">Türkçe</a>
+          <a class="lang" data-lang="ru" href="../ru/" hreflang="ru" lang="ru">Русский</a>
+          <a class="lang" data-lang="uk" href="../uk/" hreflang="uk" lang="uk">Українська</a>
           <a class="lang" data-lang="ar" href="../ar/" hreflang="ar" lang="ar">العربية</a>
-          <a class="lang" data-lang="tl" href="../tl/" hreflang="tl" lang="tl">Filipino</a>
+          <a class="lang" data-lang="ur" href="../ur/" hreflang="ur" lang="ur">اردو</a>
           <a class="lang" data-lang="hi" href="../hi/" hreflang="hi" lang="hi">हिन्दी</a>
+          <a class="lang" data-lang="bn" href="../bn/" hreflang="bn" lang="bn">বাংলা</a>
+          <a class="lang" data-lang="th" href="../th/" hreflang="th" lang="th">ไทย</a>
+          <a class="lang" data-lang="vi" href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
           <a class="lang" data-lang="id" href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          <a class="lang" data-lang="tl" href="../tl/" hreflang="tl" lang="tl">Filipino</a>
+          <a class="lang" data-lang="zh" href="../zh/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+          <a class="lang" data-lang="zh-tw" href="../zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a>
+          <a class="lang" data-lang="ja" href="../ja/" hreflang="ja" lang="ja">日本語</a>
+          <a class="lang" data-lang="ko" href="../ko/" hreflang="ko" lang="ko">한국어</a>
           </div>
         </details>
       </nav>

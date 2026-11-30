@@ -281,7 +281,9 @@ a { color: var(--link); }
   text-align: center;
   /* room for the drawing: 82px above the card's overlap + the drawing's height */
   padding: 56px 16px calc(94px + var(--scene-height));
-  overflow: hidden;
+  /* clip only the sides: the language menu may open down over the calculator */
+  overflow-x: clip;
+  overflow-y: visible;
   /* the drawing is 800x110 and fills the width, so it grows with the width (up to 1160px wide)
      to show the clothes whole */
   --scene-height: clamp(120px, 13.8vw, 160px);
@@ -332,7 +334,9 @@ a { color: var(--link); }
   top: calc(100% + 6px);
   inset-inline-end: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(110px, 1fr));
+  grid-template-columns: repeat(2, minmax(110px, max-content));
+  width: max-content;
+  max-width: calc(100vw - 28px);
   gap: 2px;
   padding: 6px;
   border-radius: 14px;

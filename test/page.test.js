@@ -115,7 +115,8 @@ test('the language menu leads from every page to every language', async () => {
     await page.goto(base + pageOf(from));
     // every link of the menu goes to its language
     const links = await page.$$eval('.lang', links => links.map(a => [a.dataset.lang, a.href]));
-    assert.deepEqual(links, allLanguages.map(to => [to, base + pageOf(to)]), `the menu of ${from}`);
+    // the menu is ordered by region, so the comparison is in alphabetical order
+    assert.deepEqual(links.sort(), allLanguages.map(to => [to, base + pageOf(to)]).sort(), `the menu of ${from}`);
     // the menu opens, and choosing a language goes there
     assert.ok(!(await page.isVisible('.lang-list')));
     await page.click('.langs summary');
@@ -201,7 +202,7 @@ test('sitemap.xml is valid and lists all the languages', async () => {
     if (xml.querySelector('parsererror')) {return null;}
     return [...xml.getElementsByTagName('loc')].map(l => l.textContent);
   });
-  assert.deepEqual(urls, allLanguages.map(l => 'https://bambiker.github.io/drycloth' + pageOf(l)));
+  assert.deepEqual(urls.sort(), allLanguages.map(l => 'https://bambiker.github.io/drycloth' + pageOf(l)).sort());
   await page.close();
 });
 
