@@ -29,7 +29,17 @@ var messages = {
       ar: "يبدو أن المطر سيهطل قبل أن يجف الغسيل. إذا لم يكن لديك سقف أو غطاء، فقد يكون من الأفضل الانتظار قبل الغسيل.",
       tl: "Mukhang uulan bago matuyo ang labada. Kung wala kang bubong o silungan, baka mas mabuting maghintay muna bago maglaba.",
       hi: "लगता है कपड़े सूखने से पहले बारिश होगी। अगर आपके पास छत या ढकने की जगह नहीं है, तो कपड़े धोने के लिए रुकना बेहतर हो सकता है।",
-      id: "Sepertinya akan hujan sebelum cucian kering. Jika Anda tidak punya atap atau penutup, mungkin lebih baik menunda mencuci."
+      id: "Sepertinya akan hujan sebelum cucian kering. Jika Anda tidak punya atap atau penutup, mungkin lebih baik menunda mencuci.",
+      vi: "Có vẻ trời sẽ mưa trước khi đồ kịp khô. Nếu chỗ phơi không có mái che, có lẽ nên đợi rồi hãy giặt.",
+      th: "ดูเหมือนว่าฝนจะตกก่อนผ้าแห้ง ถ้าไม่มีหลังคาหรือที่กันฝน อาจรอไปก่อนแล้วค่อยซักผ้า",
+      nl: "Het ziet ernaar uit dat het gaat regenen voordat de was droog is. Heb je geen overkapping of afdakje, wacht dan liever nog even met wassen.",
+      zh: "看起来衣服还没晾干就会下雨。如果没有屋檐或遮雨棚，最好晚点再洗衣服。",
+      "zh-tw": "看起來衣服還沒曬乾就會下雨。如果沒有屋簷或遮雨棚，最好晚一點再洗衣服。",
+      ru: "Похоже, дождь начнётся раньше, чем бельё успеет высохнуть. Если у вас нет навеса или крыши, возможно, со стиркой лучше подождать.",
+      uk: "Схоже, дощ піде раніше, ніж білизна встигне висохнути. Якщо у вас немає даху чи накриття, можливо, з пранням краще зачекати.",
+      ko: "빨래가 마르기 전에 비가 올 것 같습니다. 지붕이나 가림막이 없다면 빨래를 조금 미루는 것이 좋겠습니다.",
+      ur: "لگتا ہے کپڑے سوکھنے سے پہلے بارش ہو جائے گی۔ اگر آپ کے پاس چھت یا شیڈ نہیں ہے تو بہتر ہوگا کہ کپڑے دھونے کے لیے کچھ انتظار کر لیں۔",
+      bn: "মনে হচ্ছে কাপড় শুকানোর আগেই বৃষ্টি নামবে। ছাদ বা ছাউনি না থাকলে কাপড় ধোয়ার আগে একটু অপেক্ষা করাই ভালো।"
    },
    rainstart: {
       en: "The rain is expected to start around {0}.",
@@ -46,7 +56,17 @@ var messages = {
       ar: "بدء المطر المتوقع: {0}.",
       tl: "Inaasahang magsisimula ang ulan: {0}.",
       hi: "बारिश शुरू होने का अनुमानित समय: {0}।",
-      id: "Hujan diperkirakan mulai: {0}."
+      id: "Hujan diperkirakan mulai: {0}.",
+      vi: "Dự kiến bắt đầu mưa: khoảng {0}.",
+      th: "คาดว่าฝนจะเริ่มตกประมาณ: {0}",
+      nl: "De regen begint naar verwachting rond {0}.",
+      zh: "预计开始下雨时间：{0}。",
+      "zh-tw": "預計開始下雨時間：{0}。",
+      ru: "Ожидаемое начало дождя: {0}.",
+      uk: "Дощ очікується приблизно: {0}.",
+      ko: "비 시작 예상 시각: {0}.",
+      ur: "بارش شروع ہونے کا متوقع وقت: {0}۔",
+      bn: "বৃষ্টি শুরু হওয়ার আনুমানিক সময়: {0}।"
    },
    rainprob: {
       en: "Highest chance of rain while drying: {0}%.",
@@ -63,7 +83,17 @@ var messages = {
       ar: "أعلى احتمال للمطر خلال التجفيف: {0}%.",
       tl: "Pinakamataas na tsansa ng ulan habang nagpapatuyo: {0}%.",
       hi: "सूखने के दौरान बारिश की सबसे ज़्यादा संभावना: {0}%।",
-      id: "Peluang hujan tertinggi selama pengeringan: {0}%."
+      id: "Peluang hujan tertinggi selama pengeringan: {0}%.",
+      vi: "Khả năng mưa cao nhất trong lúc phơi: {0}%.",
+      th: "โอกาสเกิดฝนสูงสุดระหว่างตากผ้า: {0}%",
+      nl: "Grootste kans op regen tijdens het drogen: {0}%.",
+      zh: "晾衣期间最高降雨概率：{0}%。",
+      "zh-tw": "曬衣期間最高降雨機率：{0}%。",
+      ru: "Наибольшая вероятность дождя за время сушки: {0}%.",
+      uk: "Найвища ймовірність дощу за час сушіння: {0}%.",
+      ko: "건조 중 최고 강수 확률: {0}%.",
+      ur: "سوکھنے کے دوران بارش کا سب سے زیادہ امکان: {0}%۔",
+      bn: "শুকানোর সময়ে বৃষ্টির সর্বোচ্চ সম্ভাবনা: {0}%।"
    },
    dryby: {
       en: "The laundry should be dry around {0}.",
@@ -80,7 +110,17 @@ var messages = {
       ar: "من المتوقع أن يجف الغسيل: {0}.",
       tl: "Inaasahang tuyo na ang labada: {0}.",
       hi: "कपड़े सूखने का अनुमानित समय: {0}।",
-      id: "Cucian diperkirakan kering: {0}."
+      id: "Cucian diperkirakan kering: {0}.",
+      vi: "Dự kiến đồ khô: khoảng {0}.",
+      th: "คาดว่าผ้าจะแห้งประมาณ: {0}",
+      nl: "De was is naar verwachting droog rond {0}.",
+      zh: "预计晾干时间：{0}。",
+      "zh-tw": "預計曬乾時間：{0}。",
+      ru: "Ориентировочное время высыхания: {0}.",
+      uk: "Білизна має висохнути приблизно: {0}.",
+      ko: "빨래가 다 마르는 예상 시각: {0}.",
+      ur: "کپڑے سوکھنے کا متوقع وقت: {0}۔",
+      bn: "কাপড় শুকানোর আনুমানিক সময়: {0}।"
    },
    takedown: {
       en: "Take the laundry down by {0}, before the rain.",
@@ -97,7 +137,17 @@ var messages = {
       ar: "أنزل الغسيل قبل المطر: في موعد أقصاه {0}.",
       tl: "Hanguin ang labada bago umulan: hanggang {0}.",
       hi: "बारिश से पहले कपड़े उतार लें: {0} तक।",
-      id: "Angkat jemuran sebelum hujan: paling lambat {0}."
+      id: "Angkat jemuran sebelum hujan: paling lambat {0}.",
+      vi: "Hãy rút đồ vào trước khi mưa, chậm nhất: {0}.",
+      th: "เก็บผ้าก่อนฝนตก ไม่เกิน: {0}",
+      nl: "Haal de was vóór de regen binnen, uiterlijk {0}.",
+      zh: "请在 {0} 前把衣服收回来，以免被雨淋湿。",
+      "zh-tw": "請在 {0} 前把衣服收進來，以免淋到雨。",
+      ru: "Снимите бельё до дождя, не позже чем: {0}.",
+      uk: "Зніміть білизну до дощу, не пізніше: {0}.",
+      ko: "비가 오기 전에 빨래를 걷으세요. 늦어도: {0}.",
+      ur: "بارش سے پہلے کپڑے اتار لیں، زیادہ سے زیادہ: {0}۔",
+      bn: "বৃষ্টির আগে কাপড় তুলে আনুন, সর্বশেষ: {0}।"
    },
    dryagain: {
       en: "If it stays out, it will be dry again around {0}.",
@@ -114,7 +164,17 @@ var messages = {
       ar: "إذا بقي في الخارج، فسيجف من جديد: {0}.",
       tl: "Kung maiiwan ito sa labas, tuyo na ulit ito sa: {0}.",
       hi: "अगर कपड़े बाहर ही रहें, तो वे फिर से सूख जाएँगे: {0}।",
-      id: "Jika dibiarkan di luar, cucian akan kering lagi: {0}."
+      id: "Jika dibiarkan di luar, cucian akan kering lagi: {0}.",
+      vi: "Nếu cứ để ngoài dây, đồ sẽ khô lại vào khoảng: {0}.",
+      th: "ถ้ายังตากไว้ต่อ ผ้าจะแห้งอีกครั้งประมาณ: {0}",
+      nl: "Blijft hij hangen, dan is hij weer droog rond {0}.",
+      zh: "如果继续晾着，预计再次晾干时间：{0}。",
+      "zh-tw": "如果繼續晾著，預計再次乾的時間：{0}。",
+      ru: "Если оставить бельё висеть, оно снова высохнет ориентировочно: {0}.",
+      uk: "Якщо залишити її висіти, вона знову висохне приблизно: {0}.",
+      ko: "계속 널어 두면 다시 마르는 예상 시각: {0}.",
+      ur: "اگر کپڑے باہر ہی رہیں تو دوبارہ سوکھنے کا متوقع وقت: {0}۔",
+      bn: "বাইরে থাকলে আবার শুকানোর আনুমানিক সময়: {0}।"
    },
    frost: {
       en: "Below freezing the laundry freezes and dries slowly. Frozen laundry feels stiff and wet: check that it is dry after it thaws indoors.",
@@ -131,7 +191,17 @@ var messages = {
       ar: "تحت الصفر يتجمد الغسيل ويجف ببطء. الغسيل المتجمد يبدو قاسيًا ومبللًا: تأكد من جفافه بعد أن يذوب داخل البيت.",
       tl: "Kapag mababa sa 0 °C, nagyeyelo ang labada at mabagal matuyo. Matigas at parang basa ang nagyeyelong labada: tingnan kung tuyo na ito pagkatapos matunaw sa loob ng bahay.",
       hi: "0 °C से नीचे कपड़े जम जाते हैं और धीरे सूखते हैं। जमे हुए कपड़े सख़्त और गीले लगते हैं: घर के अंदर पिघलने के बाद देखें कि वे सूखे हैं या नहीं।",
-      id: "Di bawah 0 °C cucian membeku dan kering perlahan. Cucian beku terasa kaku dan basah: periksa apakah sudah kering setelah mencair di dalam rumah."
+      id: "Di bawah 0 °C cucian membeku dan kering perlahan. Cucian beku terasa kaku dan basah: periksa apakah sudah kering setelah mencair di dalam rumah.",
+      vi: "Dưới 0 °C, đồ phơi sẽ đóng băng và khô chậm. Đồ bị đóng băng sờ vào thấy cứng và ướt: hãy kiểm tra lại sau khi đem vào nhà cho tan băng.",
+      th: "เมื่ออุณหภูมิต่ำกว่าจุดเยือกแข็ง ผ้าจะแข็งตัวเป็นน้ำแข็งและแห้งช้า ผ้าที่แข็งตัวจะจับแล้วรู้สึกแข็งและเปียก ให้ตรวจว่าแห้งหรือยังหลังจากนำเข้าบ้านให้น้ำแข็งละลายแล้ว",
+      nl: "Onder het vriespunt bevriest de was en droogt hij langzaam. Bevroren was voelt stijf en nat aan: controleer pas of hij droog is als hij binnen ontdooid is.",
+      zh: "气温低于 0 °C 时，衣服会结冰，干得很慢。结冰的衣服摸起来又硬又湿：拿回室内解冻后再检查干了没有。",
+      "zh-tw": "氣溫低於 0 °C 時，衣服會結冰，乾得很慢。結冰的衣服摸起來又硬又濕：拿回室內退冰後再檢查乾了沒。",
+      ru: "На морозе бельё замерзает и сохнет медленно. Замёрзшее бельё на ощупь жёсткое и мокрое: проверяйте, сухое ли оно, после того как оно оттает в помещении.",
+      uk: "На морозі білизна замерзає й сохне повільно. Замерзла білизна тверда й на дотик здається мокрою: перевірте, чи вона суха, коли вона відтане вдома.",
+      ko: "영하에서는 빨래가 얼어서 천천히 마릅니다. 언 빨래는 뻣뻣하고 젖은 느낌이 나니, 실내에서 녹인 뒤 말랐는지 확인하세요.",
+      ur: "نقطۂ انجماد سے نیچے کپڑے جم جاتے ہیں اور آہستہ سوکھتے ہیں۔ جمے ہوئے کپڑے اکڑے ہوئے اور گیلے لگتے ہیں: گھر کے اندر برف پگھلنے کے بعد دیکھ لیں کہ سوکھ گئے ہیں یا نہیں۔",
+      bn: "হিমাঙ্কের নিচে কাপড় জমে যায় আর ধীরে শুকায়। জমে যাওয়া কাপড় শক্ত আর ভেজা লাগে: ঘরের ভেতরে বরফ গলার পর দেখে নিন শুকিয়েছে কি না।"
    },
    windy: {
       en: "It looks like it will be windy. Please use extra clothespins (clothes pegs).",
@@ -148,7 +218,17 @@ var messages = {
       ar: "يبدو أن الرياح ستكون قوية. استخدم مشابك أكثر.",
       tl: "Mukhang mahangin. Gumamit ng mas maraming sipit.",
       hi: "लगता है तेज़ हवा चलेगी। ज़्यादा चिमटियाँ लगाएँ।",
-      id: "Sepertinya akan berangin kencang. Gunakan lebih banyak jepitan."
+      id: "Sepertinya akan berangin kencang. Gunakan lebih banyak jepitan.",
+      vi: "Có vẻ trời sẽ có gió. Hãy dùng thêm kẹp phơi đồ.",
+      th: "ดูเหมือนว่าลมจะแรง ควรใช้ไม้หนีบผ้าเพิ่ม",
+      nl: "Het lijkt erop dat het flink gaat waaien. Gebruik extra wasknijpers.",
+      zh: "看起来风会比较大，请多用几个衣夹。",
+      "zh-tw": "看起來風會比較大，請多用幾個曬衣夾。",
+      ru: "Похоже, будет ветрено. Используйте побольше прищепок.",
+      uk: "Схоже, буде вітряно. Візьміть більше прищіпок.",
+      ko: "바람이 셀 것 같습니다. 빨래집게를 넉넉히 쓰세요.",
+      ur: "لگتا ہے تیز ہوا چلے گی۔ براہِ کرم زیادہ چٹکیاں (کلپ) لگائیں۔",
+      bn: "মনে হচ্ছে জোরে বাতাস বইবে। বাড়তি ক্লিপ লাগিয়ে দিন।"
    },
    nodry: {
       en: "With these conditions the laundry will not dry (humidity too high).",
@@ -165,7 +245,17 @@ var messages = {
       ar: "في هذه الظروف لن يجف الغسيل (الرطوبة مرتفعة جدًا).",
       tl: "Hindi matutuyo ang labada sa ganitong kondisyon (masyadong mataas ang halumigmig).",
       hi: "इन हालात में कपड़े नहीं सूखेंगे (नमी बहुत ज़्यादा है)।",
-      id: "Dalam kondisi ini cucian tidak akan kering (kelembapan terlalu tinggi)."
+      id: "Dalam kondisi ini cucian tidak akan kering (kelembapan terlalu tinggi).",
+      vi: "Với điều kiện này, đồ sẽ không khô được (độ ẩm quá cao).",
+      th: "ในสภาพอากาศแบบนี้ ผ้าจะไม่แห้ง (ความชื้นสูงเกินไป)",
+      nl: "Onder deze omstandigheden wordt de was niet droog (luchtvochtigheid te hoog).",
+      zh: "在这种条件下衣服晾不干（湿度太高）。",
+      "zh-tw": "在這種條件下衣服不會乾（濕度太高）。",
+      ru: "В таких условиях бельё не высохнет (слишком высокая влажность).",
+      uk: "За таких умов білизна не висохне (надто висока вологість).",
+      ko: "이 조건에서는 빨래가 마르지 않습니다(습도가 너무 높음).",
+      ur: "ان حالات میں کپڑے نہیں سوکھیں گے (نمی بہت زیادہ ہے)۔",
+      bn: "এই অবস্থায় কাপড় শুকাবে না (আর্দ্রতা খুব বেশি)।"
    },
    indoorforecast: {
       en: "Drying indoors: the average temperature and humidity of the 24 hours from hanging, from the forecast, without wind. Change the temperature to check heating, or the wind to check a fan.",
@@ -182,7 +272,17 @@ var messages = {
       ar: "التجفيف داخل البيت: متوسط درجة الحرارة والرطوبة في الـ24 ساعة من وقت النشر حسب التوقعات، بدون رياح. غيّر درجة الحرارة لتجربة التدفئة، أو الرياح لتجربة مروحة.",
       tl: "Sampay sa loob ng bahay: karaniwang temperatura at halumigmig sa 24 na oras mula sa pagsasampay, ayon sa taya ng panahon, nang walang hangin. Baguhin ang temperatura para subukan ang heater, o ang hangin para sa electric fan.",
       hi: "घर के अंदर सुखाना: पूर्वानुमान के अनुसार कपड़े टाँगने से अगले 24 घंटों का औसत तापमान और नमी, बिना हवा के। हीटर आज़माने के लिए तापमान बदलें, या पंखे के लिए हवा।",
-      id: "Menjemur di dalam rumah: suhu dan kelembapan rata-rata 24 jam sejak menjemur, menurut prakiraan cuaca, tanpa angin. Ubah suhu untuk mencoba pemanas, atau angin untuk kipas angin."
+      id: "Menjemur di dalam rumah: suhu dan kelembapan rata-rata 24 jam sejak menjemur, menurut prakiraan cuaca, tanpa angin. Ubah suhu untuk mencoba pemanas, atau angin untuk kipas angin.",
+      vi: "Phơi trong nhà: dùng nhiệt độ và độ ẩm trung bình theo dự báo trong 24 giờ kể từ lúc phơi, không tính gió. Thay đổi nhiệt độ để thử bật sưởi, hoặc thay đổi tốc độ gió để thử bật quạt.",
+      th: "ตากผ้าในบ้าน: ใช้อุณหภูมิและความชื้นเฉลี่ยตามพยากรณ์อากาศใน 24 ชั่วโมงนับจากเวลาที่ตาก โดยไม่มีลม ลองเปลี่ยนอุณหภูมิเพื่อดูผลของฮีตเตอร์ หรือเปลี่ยนความเร็วลมเพื่อดูผลของพัดลม",
+      nl: "Binnen drogen: de gemiddelde temperatuur en luchtvochtigheid van de 24 uur na het ophangen, volgens de weersverwachting, zonder wind. Verander de temperatuur om het effect van de verwarming te zien, of de wind voor een ventilator.",
+      zh: "室内晾干：使用天气预报中从晾衣起 24 小时内的平均气温和湿度，不考虑风。调整气温可查看开暖气的效果，调整风速可查看开电风扇的效果。",
+      "zh-tw": "在室內晾乾：使用天氣預報中從晾衣起 24 小時內的平均氣溫和濕度，不考慮風。調整氣溫可以看開暖氣的效果，調整風速可以看開電風扇的效果。",
+      ru: "Сушка в помещении: средняя температура и влажность за 24 часа с момента развешивания по прогнозу, без ветра. Измените температуру, чтобы проверить отопление, или ветер — чтобы проверить вентилятор.",
+      uk: "Сушіння вдома: середня температура й вологість за 24 години від моменту розвішування, за прогнозом, без вітру. Змініть температуру, щоб перевірити опалення, або вітер — щоб перевірити вентилятор.",
+      ko: "실내 건조: 일기예보에서 빨래를 넌 시각부터 24시간의 평균 기온과 습도를 바람 없이 사용합니다. 기온을 바꿔 난방 효과를, 풍속을 바꿔 선풍기 효과를 확인해 보세요.",
+      ur: "گھر کے اندر سکھانا: کپڑے ڈالنے کے وقت سے اگلے 24 گھنٹوں کا اوسط درجہ حرارت اور نمی، پیشگوئی کے مطابق، بغیر ہوا کے۔ ہیٹر کا اثر دیکھنے کے لیے درجہ حرارت بدلیں، یا پنکھے کا اثر دیکھنے کے لیے ہوا کی رفتار۔",
+      bn: "ঘরের ভেতরে শুকানো: মেলে দেওয়ার সময় থেকে পরের 24 ঘণ্টার গড় তাপমাত্রা ও আর্দ্রতা, পূর্বাভাস অনুযায়ী, বাতাস ছাড়া। হিটারের প্রভাব দেখতে তাপমাত্রা বদলান, আর ফ্যানের প্রভাব দেখতে বাতাসের গতি।"
    },
    indoor: {
       en: "Drying indoors: change the temperature to check heating, or the wind to check a fan.",
@@ -199,7 +299,17 @@ var messages = {
       ar: "التجفيف داخل البيت: غيّر درجة الحرارة لتجربة التدفئة، أو الرياح لتجربة مروحة.",
       tl: "Sampay sa loob ng bahay: baguhin ang temperatura para subukan ang heater, o ang hangin para sa electric fan.",
       hi: "घर के अंदर सुखाना: हीटर आज़माने के लिए तापमान बदलें, या पंखे के लिए हवा।",
-      id: "Menjemur di dalam rumah: ubah suhu untuk mencoba pemanas, atau angin untuk kipas angin."
+      id: "Menjemur di dalam rumah: ubah suhu untuk mencoba pemanas, atau angin untuk kipas angin.",
+      vi: "Phơi trong nhà: thay đổi nhiệt độ để thử bật sưởi, hoặc thay đổi tốc độ gió để thử bật quạt.",
+      th: "ตากผ้าในบ้าน: ลองเปลี่ยนอุณหภูมิเพื่อดูผลของฮีตเตอร์ หรือเปลี่ยนความเร็วลมเพื่อดูผลของพัดลม",
+      nl: "Binnen drogen: verander de temperatuur om het effect van de verwarming te zien, of de wind voor een ventilator.",
+      zh: "室内晾干：调整气温可查看开暖气的效果，调整风速可查看开电风扇的效果。",
+      "zh-tw": "在室內晾乾：調整氣溫可以看開暖氣的效果，調整風速可以看開電風扇的效果。",
+      ru: "Сушка в помещении: измените температуру, чтобы проверить отопление, или ветер — чтобы проверить вентилятор.",
+      uk: "Сушіння вдома: змініть температуру, щоб перевірити опалення, або вітер — щоб перевірити вентилятор.",
+      ko: "실내 건조: 기온을 바꿔 난방 효과를, 풍속을 바꿔 선풍기 효과를 확인해 보세요.",
+      ur: "گھر کے اندر سکھانا: ہیٹر کا اثر دیکھنے کے لیے درجہ حرارت بدلیں، یا پنکھے کا اثر دیکھنے کے لیے ہوا کی رفتار۔",
+      bn: "ঘরের ভেতরে শুকানো: হিটারের প্রভাব দেখতে তাপমাত্রা বদলান, আর ফ্যানের প্রভাব দেখতে বাতাসের গতি।"
    },
    outofrange: {
       en: "The forecast covers only the next 7 days, please choose an earlier hanging time.",
@@ -216,7 +326,17 @@ var messages = {
       ar: "تغطي التوقعات الأيام السبعة القادمة فقط، اختر وقتًا أقرب.",
       tl: "Ang taya ng panahon ay para lang sa susunod na 7 araw, pumili ng mas maagang oras.",
       hi: "पूर्वानुमान सिर्फ़ अगले 7 दिनों का है, पहले का कोई समय चुनें।",
-      id: "Prakiraan cuaca hanya untuk 7 hari ke depan, pilih waktu yang lebih awal."
+      id: "Prakiraan cuaca hanya untuk 7 hari ke depan, pilih waktu yang lebih awal.",
+      vi: "Dự báo chỉ có cho 7 ngày tới, vui lòng chọn giờ phơi sớm hơn.",
+      th: "พยากรณ์อากาศมีแค่ 7 วันข้างหน้า กรุณาเลือกเวลาตากที่เร็วกว่านี้",
+      nl: "De weersverwachting gaat maar 7 dagen vooruit; kies een eerder tijdstip om op te hangen.",
+      zh: "天气预报只涵盖未来 7 天，请选择更早的晾衣时间。",
+      "zh-tw": "天氣預報只涵蓋未來 7 天，請選擇更早的曬衣時間。",
+      ru: "Прогноз охватывает только ближайшие 7 дней, выберите более раннее время.",
+      uk: "Прогноз охоплює лише наступні 7 днів, оберіть, будь ласка, ранніший час.",
+      ko: "일기예보는 앞으로 7일까지만 제공됩니다. 더 이른 시간을 골라 주세요.",
+      ur: "پیشگوئی صرف اگلے 7 دنوں کی ہے، براہِ کرم کپڑے ڈالنے کا پہلے کا وقت چنیں۔",
+      bn: "পূর্বাভাস শুধু পরের 7 দিনের, তাই মেলে দেওয়ার জন্য আরও আগের কোনো সময় বেছে নিন।"
    },
    nodryforecast: {
       en: "The laundry will not dry within the 7 day forecast.",
@@ -233,7 +353,17 @@ var messages = {
       ar: "لن يجف الغسيل خلال أيام التوقعات السبعة.",
       tl: "Hindi matutuyo ang labada sa loob ng 7 araw ng taya ng panahon.",
       hi: "पूर्वानुमान के 7 दिनों में कपड़े नहीं सूखेंगे।",
-      id: "Cucian tidak akan kering dalam 7 hari prakiraan cuaca."
+      id: "Cucian tidak akan kering dalam 7 hari prakiraan cuaca.",
+      vi: "Đồ sẽ không khô trong vòng 7 ngày dự báo.",
+      th: "ผ้าจะไม่แห้งภายในช่วงพยากรณ์ 7 วัน",
+      nl: "De was wordt niet droog binnen de 7-daagse weersverwachting.",
+      zh: "在 7 天的预报期内衣服都晾不干。",
+      "zh-tw": "在 7 天的預報期間內衣服都不會乾。",
+      ru: "Бельё не высохнет в пределах 7-дневного прогноза.",
+      uk: "Білизна не висохне в межах 7-денного прогнозу.",
+      ko: "7일 일기예보 기간 안에는 빨래가 마르지 않습니다.",
+      ur: "7 دن کی پیشگوئی کے اندر کپڑے نہیں سوکھیں گے۔",
+      bn: "7 দিনের পূর্বাভাসের মধ্যে কাপড় শুকাবে না।"
    },
    noforecast: {
       en: "Forecast data is not loaded yet, please press the forecast button first. Calculated with the values above.",
@@ -250,7 +380,17 @@ var messages = {
       ar: "لم يتم تحميل التوقعات بعد، اضغط أولًا على زر التوقعات. تم الحساب بالقيم المدخلة.",
       tl: "Hindi pa nakukuha ang taya ng panahon, pindutin muna ang button ng taya ng panahon. Kinalkula gamit ang mga inilagay na halaga.",
       hi: "पूर्वानुमान अभी लोड नहीं हुआ है, पहले पूर्वानुमान वाला बटन दबाएँ। भरी गई जानकारी से गणना की गई।",
-      id: "Prakiraan cuaca belum dimuat, tekan dulu tombol prakiraan cuaca. Dihitung dengan nilai yang diisi."
+      id: "Prakiraan cuaca belum dimuat, tekan dulu tombol prakiraan cuaca. Dihitung dengan nilai yang diisi.",
+      vi: "Chưa tải được dữ liệu dự báo, vui lòng nhấn nút dự báo trước. Kết quả được tính theo các giá trị ở trên.",
+      th: "ยังไม่ได้โหลดข้อมูลพยากรณ์อากาศ กรุณากดปุ่มพยากรณ์อากาศก่อน ผลลัพธ์นี้คำนวณจากค่าที่กรอกไว้ด้านบน",
+      nl: "De weersverwachting is nog niet geladen; druk eerst op de knop voor de weersverwachting. Berekend met de ingevulde waarden.",
+      zh: "天气预报数据尚未加载，请先点击天气预报按钮。当前结果按上方填写的数值计算。",
+      "zh-tw": "天氣預報資料尚未載入，請先按天氣預報按鈕。目前結果是依上方填寫的數值計算。",
+      ru: "Прогноз ещё не загружен, сначала нажмите кнопку прогноза. Расчёт выполнен по введённым значениям.",
+      uk: "Прогноз ще не завантажено, спершу натисніть кнопку прогнозу. Розраховано за значеннями вище.",
+      ko: "일기예보를 아직 불러오지 않았습니다. 먼저 일기예보 버튼을 눌러 주세요. 위에 입력한 값으로 계산했습니다.",
+      ur: "پیشگوئی کا ڈیٹا ابھی لوڈ نہیں ہوا، براہِ کرم پہلے پیشگوئی کا بٹن دبائیں۔ حساب اوپر دی گئی قدروں سے لگایا گیا ہے۔",
+      bn: "পূর্বাভাসের তথ্য এখনো লোড হয়নি, আগে পূর্বাভাস বাটন চাপুন। ওপরের মানগুলো দিয়ে হিসাব করা হয়েছে।"
    },
    sunmanual: {
       en: "Direct sunlight is only taken into account when using the forecast.",
@@ -267,7 +407,17 @@ var messages = {
       ar: "لا تُحسب الشمس المباشرة إلا مع التوقعات.",
       tl: "Ang direktang araw ay kasama lang kapag ginamit ang taya ng panahon.",
       hi: "सीधी धूप सिर्फ़ पूर्वानुमान के साथ गिनी जाती है।",
-      id: "Sinar matahari langsung hanya dihitung dengan prakiraan cuaca."
+      id: "Sinar matahari langsung hanya dihitung dengan prakiraan cuaca.",
+      vi: "Nắng chiếu trực tiếp chỉ được tính khi dùng dự báo thời tiết.",
+      th: "แดดส่องโดยตรงจะนำมาคำนวณเฉพาะเมื่อใช้พยากรณ์อากาศเท่านั้น",
+      nl: "Direct zonlicht telt alleen mee als je de weersverwachting gebruikt.",
+      zh: "只有使用天气预报时才会考虑阳光直射。",
+      "zh-tw": "只有使用天氣預報時才會考慮陽光直射。",
+      ru: "Прямое солнце учитывается только при расчёте по прогнозу.",
+      uk: "Пряме сонце враховується лише під час розрахунку за прогнозом.",
+      ko: "직사광선은 일기예보를 사용할 때만 반영됩니다.",
+      ur: "براہِ راست دھوپ کا حساب صرف پیشگوئی استعمال کرتے وقت ہوتا ہے۔",
+      bn: "সরাসরি রোদ শুধু পূর্বাভাস ব্যবহার করলেই হিসাবে ধরা হয়।"
    },
    badinput: {
       en: "Please enter temperature, relative humidity (0-100), wind speed and fabric thickness.",
@@ -284,7 +434,17 @@ var messages = {
       ar: "أدخل درجة الحرارة والرطوبة النسبية (0-100) وسرعة الرياح وسُمك القماش.",
       tl: "Ilagay ang temperatura, relatibong halumigmig (0-100), bilis ng hangin at kapal ng tela.",
       hi: "तापमान, सापेक्ष नमी (0-100), हवा की गति और कपड़े की मोटाई भरें।",
-      id: "Isi suhu, kelembapan relatif (0-100), kecepatan angin, dan ketebalan kain."
+      id: "Isi suhu, kelembapan relatif (0-100), kecepatan angin, dan ketebalan kain.",
+      vi: "Vui lòng nhập nhiệt độ, độ ẩm tương đối (0-100), tốc độ gió và độ dày vải.",
+      th: "กรุณากรอกอุณหภูมิ ความชื้นสัมพัทธ์ (0-100) ความเร็วลม และความหนาของผ้า",
+      nl: "Vul temperatuur, relatieve luchtvochtigheid (0-100), windsnelheid en dikte van de stof in.",
+      zh: "请输入气温、相对湿度（0-100）、风速和布料厚度。",
+      "zh-tw": "請輸入氣溫、相對濕度（0-100）、風速和布料厚度。",
+      ru: "Введите температуру, относительную влажность (0–100), скорость ветра и толщину ткани.",
+      uk: "Введіть температуру, відносну вологість (0–100), швидкість вітру й товщину тканини.",
+      ko: "기온, 상대 습도(0-100), 풍속, 옷감 두께를 입력해 주세요.",
+      ur: "براہِ کرم درجہ حرارت، نسبتی نمی (0-100)، ہوا کی رفتار اور کپڑے کی موٹائی درج کریں۔",
+      bn: "তাপমাত্রা, আপেক্ষিক আর্দ্রতা (0-100), বাতাসের গতি আর কাপড়ের পুরুত্ব লিখুন।"
    },
    locating: {
       en: "Locating…",
@@ -301,7 +461,17 @@ var messages = {
       ar: "جارٍ تحديد الموقع…",
       tl: "Hinahanap ang lokasyon…",
       hi: "जगह का पता लगाया जा रहा है…",
-      id: "Mencari lokasi…"
+      id: "Mencari lokasi…",
+      vi: "Đang xác định vị trí…",
+      th: "กำลังค้นหาตำแหน่ง…",
+      nl: "Locatie bepalen…",
+      zh: "正在定位…",
+      "zh-tw": "正在定位…",
+      ru: "Определяем местоположение…",
+      uk: "Визначаємо місцезнаходження…",
+      ko: "위치 확인 중…",
+      ur: "مقام معلوم کیا جا رہا ہے…",
+      bn: "অবস্থান খোঁজা হচ্ছে…"
    },
    nolocation: {
       en: "Unable to retrieve your location",
@@ -318,7 +488,17 @@ var messages = {
       ar: "تعذّر تحديد موقعك",
       tl: "Hindi makuha ang iyong lokasyon",
       hi: "आपकी जगह का पता नहीं चल सका",
-      id: "Lokasi Anda tidak dapat ditemukan"
+      id: "Lokasi Anda tidak dapat ditemukan",
+      vi: "Không thể xác định vị trí của bạn",
+      th: "ไม่สามารถระบุตำแหน่งของคุณได้",
+      nl: "Je locatie kan niet worden bepaald",
+      zh: "无法获取你的位置",
+      "zh-tw": "無法取得您的位置",
+      ru: "Не удалось определить ваше местоположение",
+      uk: "Не вдалося визначити ваше місцезнаходження",
+      ko: "위치를 가져올 수 없습니다",
+      ur: "آپ کا مقام معلوم نہیں ہو سکا",
+      bn: "আপনার অবস্থান পাওয়া যায়নি"
    },
    nogeo: {
       en: "Geolocation is not supported by your browser",
@@ -335,7 +515,17 @@ var messages = {
       ar: "متصفحك لا يدعم تحديد الموقع",
       tl: "Hindi sinusuportahan ng iyong browser ang geolocation",
       hi: "आपका ब्राउज़र लोकेशन की सुविधा नहीं देता",
-      id: "Browser Anda tidak mendukung geolokasi"
+      id: "Browser Anda tidak mendukung geolokasi",
+      vi: "Trình duyệt của bạn không hỗ trợ định vị",
+      th: "เบราว์เซอร์ของคุณไม่รองรับการระบุตำแหน่ง",
+      nl: "Je browser ondersteunt geen locatiebepaling",
+      zh: "你的浏览器不支持定位功能",
+      "zh-tw": "您的瀏覽器不支援定位功能",
+      ru: "Ваш браузер не поддерживает геолокацию",
+      uk: "Ваш браузер не підтримує геолокацію",
+      ko: "이 브라우저는 위치 정보를 지원하지 않습니다",
+      ur: "آپ کا براؤزر مقام معلوم کرنے کی سہولت نہیں رکھتا",
+      bn: "আপনার ব্রাউজার অবস্থান নির্ণয় সমর্থন করে না"
    },
    noweather: {
       en: "Weather data not available",
@@ -352,7 +542,17 @@ var messages = {
       ar: "بيانات الطقس غير متوفرة",
       tl: "Walang makuhang datos ng panahon",
       hi: "मौसम की जानकारी उपलब्ध नहीं है",
-      id: "Data cuaca tidak tersedia"
+      id: "Data cuaca tidak tersedia",
+      vi: "Không có dữ liệu thời tiết",
+      th: "ไม่มีข้อมูลสภาพอากาศ",
+      nl: "Weergegevens niet beschikbaar",
+      zh: "无法获取天气数据",
+      "zh-tw": "無法取得天氣資料",
+      ru: "Данные о погоде недоступны",
+      uk: "Дані про погоду недоступні",
+      ko: "날씨 정보를 가져올 수 없습니다",
+      ur: "موسم کا ڈیٹا دستیاب نہیں",
+      bn: "আবহাওয়ার তথ্য পাওয়া যাচ্ছে না"
    }
 };
 
@@ -450,8 +650,12 @@ function formatDuration(hours) {
       return parts.join(" ו-");
    }
    var lang = currentLang();
-   if (lang === "ja") {
-      return (h > 0 ? h + "時間" : "") + (m > 0 ? m + "分" : "");
+   // Japanese, Chinese and Korean: "3時間25分", "3小时25分钟", "3시간 25분"
+   var cjk = {ja: ["時間", "分", ""], zh: ["小时", "分钟", ""], "zh-tw": ["小時", "分鐘", ""], ko: ["시간", "분", " "]}[lang];
+   if (cjk) {
+      if (h > 0) {parts.push(h + cjk[0]);}
+      if (m > 0) {parts.push(m + cjk[1]);}
+      return parts.join(cjk[2]);
    }
    if (lang === "ar") {
       if (h === 1) {parts.push("ساعة واحدة");}
@@ -459,6 +663,14 @@ function formatDuration(hours) {
       else if (h > 0) {parts.push(h + (h <= 10 ? " ساعات" : " ساعة"));}
       if (m > 0) {parts.push(m + (m <= 10 ? " دقائق" : " دقيقة"));}
       return parts.join(" و");
+   }
+   // Russian and Ukrainian: 1, 21 час; 2-4, 22-24 часа; 5-20 часов. The minutes are multiples of 5, so always "минут"
+   var slavic = {ru: ["час", "часа", "часов", "минут", " и "], uk: ["година", "години", "годин", "хвилин", " і "]}[lang];
+   if (slavic) {
+      var ones = h % 10, tens = h % 100;
+      if (h > 0) {parts.push(h + " " + (ones === 1 && tens !== 11 ? slavic[0] : ones >= 2 && ones <= 4 && (tens < 12 || tens > 14) ? slavic[1] : slavic[2]));}
+      if (m > 0) {parts.push(m + " " + slavic[3]);}
+      return parts.join(slavic[4]);
    }
    if (lang === "pl") {
       var few = h % 10 >= 2 && h % 10 <= 4 && (h % 100 < 12 || h % 100 > 14);
@@ -478,7 +690,12 @@ function formatDuration(hours) {
       tr: ["saat", "saat", "dakika", " "],
       tl: ["oras", "oras", "minuto", " at "],
       hi: ["घंटा", "घंटे", "मिनट", " "],
-      id: ["jam", "jam", "menit", " "]
+      id: ["jam", "jam", "menit", " "],
+      vi: ["giờ", "giờ", "phút", " "],
+      th: ["ชั่วโมง", "ชั่วโมง", "นาที", " "],
+      nl: ["uur", "uur", "minuten", " en "],
+      ur: ["گھنٹہ", "گھنٹے", "منٹ", " اور "],
+      bn: ["ঘণ্টা", "ঘণ্টা", "মিনিট", " "]
    }[lang] || ["hour", "hours", "minutes", " and "];
    if (h > 0) {parts.push(h + " " + (h === 1 ? words[0] : words[1]));}
    if (m > 0) {parts.push(m + " " + words[2]);}
@@ -493,7 +710,9 @@ function formatTime(date) {
    }
    var locale = {he: "he-IL", de: "de-DE", it: "it-IT", es: "es-ES", pt: "pt-BR", fr: "fr-FR", ja: "ja-JP",
                  pl: "pl-PL", el: "el-GR", tr: "tr-TR", ar: "ar-u-nu-latn",
-                 tl: "fil-PH", hi: "hi-IN-u-nu-latn", id: "id-ID"}[currentLang()] || [];
+                 tl: "fil-PH", hi: "hi-IN-u-nu-latn", id: "id-ID",
+                 vi: "vi-VN", th: "th-TH-u-ca-gregory-nu-latn", nl: "nl-NL", zh: "zh-CN", "zh-tw": "zh-TW", ru: "ru-RU", uk: "uk-UA",
+                 ko: "ko-KR", ur: "ur-PK-u-nu-latn", bn: "bn-BD-u-nu-latn"}[currentLang()] || [];
    return date.toLocaleString(locale, options);
 }
 

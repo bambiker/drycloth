@@ -1,6 +1,6 @@
 # Clothesline drying time calculator
 
-> A free web calculator that estimates how long laundry takes to dry on a clothesline, from the temperature, relative humidity, wind speed and fabric thickness, or hour by hour from the weather forecast for the user's location (open-meteo.com). Available in English, Hebrew, German, Italian, Spanish, Portuguese, French, Japanese, Polish, Greek, Turkish, Arabic, Filipino, Hindi and Indonesian. Open source.
+> A free web calculator that estimates how long laundry takes to dry on a clothesline, from the temperature, relative humidity, wind speed and fabric thickness, or hour by hour from the weather forecast for the user's location (open-meteo.com). Available in 25 languages. Open source.
 
 - English: https://bambiker.github.io/drycloth/
 - Hebrew (עברית): https://bambiker.github.io/drycloth/he/
@@ -9,14 +9,24 @@
 - Spanish (Español): https://bambiker.github.io/drycloth/es/
 - Portuguese (Português): https://bambiker.github.io/drycloth/pt/
 - French (Français): https://bambiker.github.io/drycloth/fr/
-- Japanese (日本語): https://bambiker.github.io/drycloth/ja/
+- Dutch (Nederlands): https://bambiker.github.io/drycloth/nl/
 - Polish (Polski): https://bambiker.github.io/drycloth/pl/
 - Greek (Ελληνικά): https://bambiker.github.io/drycloth/el/
 - Turkish (Türkçe): https://bambiker.github.io/drycloth/tr/
+- Russian (Русский): https://bambiker.github.io/drycloth/ru/
+- Ukrainian (Українська): https://bambiker.github.io/drycloth/uk/
 - Arabic (العربية): https://bambiker.github.io/drycloth/ar/
-- Filipino (Filipino): https://bambiker.github.io/drycloth/tl/
+- Urdu (اردو): https://bambiker.github.io/drycloth/ur/
 - Hindi (हिन्दी): https://bambiker.github.io/drycloth/hi/
+- Bengali (বাংলা): https://bambiker.github.io/drycloth/bn/
+- Thai (ไทย): https://bambiker.github.io/drycloth/th/
+- Vietnamese (Tiếng Việt): https://bambiker.github.io/drycloth/vi/
 - Indonesian (Bahasa Indonesia): https://bambiker.github.io/drycloth/id/
+- Filipino (Filipino): https://bambiker.github.io/drycloth/tl/
+- Chinese (Simplified) (简体中文): https://bambiker.github.io/drycloth/zh/
+- Chinese (Traditional) (繁體中文): https://bambiker.github.io/drycloth/zh-tw/
+- Japanese (日本語): https://bambiker.github.io/drycloth/ja/
+- Korean (한국어): https://bambiker.github.io/drycloth/ko/
 - Source code: https://github.com/bambiker/drycloth
 
 ## How it works

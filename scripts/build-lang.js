@@ -25,6 +25,16 @@ const languages = {
   tl: { locale: 'tl_PH', dir: 'ltr' },
   hi: { locale: 'hi_IN', dir: 'ltr' },
   id: { locale: 'id_ID', dir: 'ltr' },
+  vi: { locale: 'vi_VN', dir: 'ltr' },
+  th: { locale: 'th_TH', dir: 'ltr' },
+  nl: { locale: 'nl_NL', dir: 'ltr' },
+  zh: { locale: 'zh_CN', dir: 'ltr', htmlLang: 'zh-CN' },
+  'zh-tw': { locale: 'zh_TW', dir: 'ltr', htmlLang: 'zh-TW' },
+  ru: { locale: 'ru_RU', dir: 'ltr' },
+  uk: { locale: 'uk_UA', dir: 'ltr' },
+  ko: { locale: 'ko_KR', dir: 'ltr' },
+  ur: { locale: 'ur_PK', dir: 'rtl' },
+  bn: { locale: 'bn_BD', dir: 'ltr' },
 };
 
 function loadTexts() {
@@ -56,12 +66,12 @@ function buildPage(lang) {
   const { translations, attributes, faqs } = loadTexts();
   const t = translations[lang];
   const faq = faqs[lang];
-  const { locale, dir } = languages[lang];
+  const { locale, dir, htmlLang = lang } = languages[lang];
   if (!t || !faq) {throw new Error(`build-lang: no texts for "${lang}" in lang.js`);}
   let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
   html = replaceOnce(html, '<!DOCTYPE html>\n<html lang="en">',
-    `<!DOCTYPE html>\n<!-- Made from index.html and lang.js by scripts/build-lang.js. Do not edit, run: npm run build -->\n<html lang="${lang}" dir="${dir}">`);
+    `<!DOCTYPE html>\n<!-- Made from index.html and lang.js by scripts/build-lang.js. Do not edit, run: npm run build -->\n<html lang="${htmlLang}" dir="${dir}">`);
 
   // old links to the Hebrew page (?he) only need the redirect on the English page
   html = html.replace(/  <!-- redirect-to-hebrew -->[\s\S]*?<!-- \/redirect-to-hebrew -->\n/, '');
@@ -117,7 +127,7 @@ function buildPage(lang) {
     `<meta name="apple-mobile-web-app-title" content="${escapeAttribute(t.shortname)}">`);
 
   // the language links, from this folder
-  html = html.replace(/<a class="lang" data-lang="(\w+)" href="[^"]*"( hreflang="\w+" lang="\w+")(?: aria-current="page")?>/g,
+  html = html.replace(/<a class="lang" data-lang="([\w-]+)" href="[^"]*"( hreflang="[\w-]+" lang="[\w-]+")(?: aria-current="page")?>/g,
     (m, to, rest) => `<a class="lang" data-lang="${to}" href="${to === lang ? './' : to === 'en' ? '../' : `../${to}/`}"${rest}` +
       (to === lang ? ' aria-current="page">' : '>'));
   // the menu button shows the name of this page's language
@@ -149,7 +159,7 @@ function buildPage(lang) {
 function buildManifest(lang) {
   const t = loadTexts().translations[lang];
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
-  Object.assign(manifest, { name: t.heading, short_name: t.shortname, description: t.subtitle, lang, dir: languages[lang].dir });
+  Object.assign(manifest, { name: t.heading, short_name: t.shortname, description: t.subtitle, lang: languages[lang].htmlLang || lang, dir: languages[lang].dir });
   manifest.icons = manifest.icons.map(icon => Object.assign({}, icon, { src: '../' + icon.src }));
   return JSON.stringify(manifest, null, 2) + '\n';
 }

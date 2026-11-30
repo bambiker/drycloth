@@ -273,6 +273,16 @@ test('formatDuration in the other languages', () => {
     tl: [[1, '1 oras'], [3.42, '3 oras at 25 minuto']],
     hi: [[1, '1 घंटा'], [3.42, '3 घंटे 25 मिनट']],
     id: [[1, '1 jam'], [3.42, '3 jam 25 menit']],
+    vi: [[3.42, '3 giờ 25 phút']],
+    th: [[3.42, '3 ชั่วโมง 25 นาที']],
+    nl: [[1, '1 uur'], [3.42, '3 uur en 25 minuten']],
+    zh: [[3.42, '3小时25分钟'], [0.25, '15分钟']],
+    'zh-tw': [[3.42, '3小時25分鐘']],
+    ko: [[3.42, '3시간 25분'], [2, '2시간']],
+    ru: [[1, '1 час'], [3.42, '3 часа и 25 минут'], [5, '5 часов'], [11, '11 часов'], [21, '21 час'], [22.5, '22 часа и 30 минут']],
+    uk: [[1, '1 година'], [3.42, '3 години і 25 хвилин'], [12, '12 годин'], [24, '24 години']],
+    ur: [[1, '1 گھنٹہ'], [3.42, '3 گھنٹے اور 25 منٹ']],
+    bn: [[3.42, '3 ঘণ্টা 25 মিনিট']],
     ar: [[1, 'ساعة واحدة'], [2.25, 'ساعتان و15 دقيقة'], [3.08, '3 ساعات و5 دقائق'], [11, '11 ساعة']],
   };
   for (const [lang, list] of Object.entries(cases)) {
@@ -285,7 +295,7 @@ test('formatDuration in the other languages', () => {
 test('every message is in every language', () => {
   const c = load();
   for (const [key, texts] of Object.entries(c.messages)) {
-    for (const lang of ['en', 'he', 'de', 'it', 'es', 'pt', 'fr', 'ja', 'pl', 'el', 'tr', 'ar', 'tl', 'hi', 'id']) {
+    for (const lang of ['en', 'he', 'de', 'it', 'es', 'pt', 'fr', 'ja', 'pl', 'el', 'tr', 'ar', 'tl', 'hi', 'id', 'vi', 'th', 'nl', 'zh', 'zh-tw', 'ru', 'uk', 'ko', 'ur', 'bn']) {
       assert.ok(texts[lang], `message "${key}" has no ${lang} text`);
       // the same parameters as the English text
       assert.deepEqual(texts[lang].match(/\{\d\}/g), texts.en.match(/\{\d\}/g), `message "${key}" in ${lang}`);
@@ -327,7 +337,7 @@ test('the Hebrew page is in Celsius, also from abroad, unless the user chose Fah
   assert.equal(load({ he: true, languages: ['he-IL'], timeZone: 'America/New_York' }).units, 'metric');
   assert.equal(load({ he: true, timeZone: 'America/New_York', saved: 'imperial' }).units, 'imperial');
   // the other languages too
-  for (const lang of ['de', 'it', 'es', 'pt', 'fr', 'ja', 'pl', 'el', 'tr', 'ar', 'tl', 'hi', 'id']) {
+  for (const lang of ['de', 'it', 'es', 'pt', 'fr', 'ja', 'pl', 'el', 'tr', 'ar', 'tl', 'hi', 'id', 'vi', 'th', 'nl', 'zh', 'zh-tw', 'ru', 'uk', 'ko', 'ur', 'bn']) {
     assert.equal(load({ lang, languages: ['en-US'], timeZone: 'America/New_York' }).units, 'metric');
   }
   // the English page still follows where the user is

@@ -1,0 +1,31 @@
+{
+  "name": "দড়িতে কাপড় শুকানোর সময়ের ক্যালকুলেটর",
+  "short_name": "কাপড় শুকাল?",
+  "description": "আজ কি আপনার ধোয়া কাপড় শুকাবে? আপনার এলাকার আবহাওয়ার পূর্বাভাস দেখে জেনে নিন কখন।",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "bn",
+  "dir": "ltr",
+  "background_color": "#f3f6fb",
+  "theme_color": "#3d8fd9",
+  "icons": [
+    {
+      "src": "../icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
