@@ -711,6 +711,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
         <span data-i18n="install">홈 화면에 추가</span>
       </button>
       <p class="install-hint" id="installhint" hidden data-i18n="installios">Safari에서 공유 버튼(화살표가 있는 네모)을 누른 다음 "홈 화면에 추가"를 누르세요.</p>
+      <p class="install-hint" id="installmenu" hidden data-i18n="installmenu">브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 선택하세요. 카카오톡 같은 다른 앱 안에서 페이지가 열렸다면 먼저 브라우저로 여세요.</p>
       <svg class="scene" viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <!-- a clock made of a round clothesline: the clothes hang on it as the hours, and the side ropes hold it.
              The side ropes are quadratic curves with x linear in t; each item hangs at the rope's height where it is.
@@ -948,13 +949,20 @@ document.getElementById("btncalc").addEventListener("click",doCalc);
 });
 
 // add the site to the home screen or the desktop as an app:
-// Android, Chrome and Edge give an install prompt; on iPhone and iPad it is done from Safari's Share menu
+// Chrome and Edge may give an install prompt; on iPhone and iPad it is done from Safari's Share menu; otherwise the
+// button shows how to install from the browser's menu (Chrome after the prompt was dismissed, Firefox and Samsung
+// Internet on Android, and pages opened inside another app such as WhatsApp, which must be opened in the browser first).
+// Firefox on a computer and Safari on a Mac cannot install the site from the menu, so there is no button there.
 var installPrompt = null;
 var installButton = document.getElementById("install");
 var installHint = document.getElementById("installhint");
-var isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+var installMenu = document.getElementById("installmenu");
+var ua = navigator.userAgent;
+var isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+var inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|Telegram|KAKAOTALK|MicroMessenger|; wv\)/.test(ua);
+var cannotInstall = !isIos && (/Firefox\//.test(ua) && !/Android/.test(ua) || /Macintosh/.test(ua) && /Version\/[\d.]+ Safari/.test(ua));
 var isInstalled = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-if (isIos && !isInstalled) {installButton.hidden = false;}
+if (!isInstalled && !cannotInstall) {installButton.hidden = false;}
 window.addEventListener("beforeinstallprompt", function(event) {
   event.preventDefault();
   installPrompt = event;
@@ -968,13 +976,15 @@ installButton.addEventListener("click", async function() {
     installPrompt = null;
     installButton.hidden = true;
   } else {
-    if (installHint.hidden) {track("install", { platform: "ios" });}
-    installHint.hidden = !installHint.hidden;
+    var hint = isIos && !inApp ? installHint : installMenu;
+    if (hint.hidden) {track("install", { platform: hint === installHint ? "ios" : inApp ? "inapp" : "menu" });}
+    hint.hidden = !hint.hidden;
   }
 });
 window.addEventListener("appinstalled", function() {
   installButton.hidden = true;
   installHint.hidden = true;
+  installMenu.hidden = true;
 });
 if ("serviceWorker" in navigator) {navigator.serviceWorker.register("../sw.js").catch(function() {});}
 

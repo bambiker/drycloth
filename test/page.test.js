@@ -311,9 +311,8 @@ test('the service worker covers both pages', async () => {
   }
 });
 
-test('the install button appears when the browser can install the site', async () => {
+test('the install button uses the browser install prompt when there is one', async () => {
   const { page, errors } = await open('/');
-  assert.equal(await page.isVisible('#install'), false);
   // what Chrome and Edge send when the site can be installed
   await page.evaluate(() => {
     const event = new Event('beforeinstallprompt');
@@ -328,6 +327,40 @@ test('the install button appears when the browser can install the site', async (
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('without an install prompt the install button shows how to install from the browser menu', async () => {
+  // Chrome after the prompt was dismissed, Firefox and Samsung Internet on Android: no beforeinstallprompt event
+  const { page, errors } = await open('/he/');
+  assert.equal(await page.isVisible('#install'), true);
+  assert.equal(await page.isVisible('#installmenu'), false);
+  await page.click('#install');
+  assert.equal(await page.isVisible('#installmenu'), true);
+  assert.equal(await page.isVisible('#installhint'), false);
+  assert.match(await page.textContent('#installmenu'), /בתפריט של הדפדפן/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+for (const [name, userAgent, visible, hint] of [
+  ['Firefox on a computer', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0', false],
+  ['Safari on a Mac', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15', false],
+  ['Firefox on Android', 'Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0', true, '#installmenu'],
+  ['Facebook on iPhone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/480.0.0]', true, '#installmenu'],
+  ['WhatsApp on Android', 'Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36', true, '#installmenu'],
+]) {
+  test(`the install button in ${name}`, async () => {
+    const context = await browser.newContext({ userAgent, viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await page.route(url => !url.href.startsWith(base), route => route.abort());
+    await page.goto(base + '/');
+    assert.equal(await page.isVisible('#install'), visible);
+    if (visible) {
+      await page.click('#install');
+      assert.equal(await page.isVisible(hint), true);
+    }
+    await context.close();
+  });
+}
 
 test('on iPhone the install button shows how to add the site from Safari', async () => {
   const context = await browser.newContext({
