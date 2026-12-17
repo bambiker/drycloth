@@ -42,7 +42,7 @@ No location and no weather values are sent.
 | `choose_fabric` | an item is chosen | `fabric`: `2`, `1`, `0.5`, `other` |
 | `indoor` | the "drying indoors" switch | `on` |
 | `hang_time` | the hanging time is changed | `hours_ahead` |
-| `install` | the "Add to home screen" button | `platform`: `prompt`/`ios`, `outcome` |
+| `install` | the "Add to home screen" button | `platform`: `prompt` (the browser install prompt), `ios` (Safari guide), `menu` (browser menu guide), `inapp` (opened inside another app); `outcome` |
 | `units` | °C/°F is changed | `units`: `metric`/`imperial` |
 
 The events show in Reports → Realtime right away, and in Reports → Engagement → Events after about a day.
