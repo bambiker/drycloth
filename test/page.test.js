@@ -237,15 +237,15 @@ test('choosing what is hung instead of the thickness', async () => {
   assert.equal(await page.textContent('#result'), '9 hours and 40 minutes'); // towel, the default
   await page.click('label:has(input[name=fabric][value="1"])');
   await page.click('#btncalc');
-  assert.equal(await page.textContent('#result'), '6 hours and 30 minutes'); // T-shirt
+  assert.equal(await page.textContent('#result'), '4 hours and 50 minutes'); // T-shirt
   assert.equal(await page.isVisible('#width'), false);
   await page.click('label:has(input[name=fabric][value=jeans])');
-  assert.equal(await page.textContent('#result'), '19 hours and 25 minutes'); // twice the towel, because of the seams
+  assert.equal(await page.textContent('#result'), '14 hours and 35 minutes'); // 1.5 times the towel, because of the seams
   await page.click('label:has(input[name=fabric][value=other])');
   assert.equal(await page.isVisible('#width'), true);
   await page.fill('#width', '1');
   await page.click('#btncalc');
-  assert.equal(await page.textContent('#result'), '6 hours and 30 minutes');
+  assert.equal(await page.textContent('#result'), '4 hours and 50 minutes');
   assert.deepEqual(errors, []);
   await page.close();
 
@@ -401,7 +401,7 @@ test('after the forecast the page goes to the hanging time, and a different item
   assert.notEqual(await page.evaluate(() => document.activeElement.id), 'hangtime');
   // a T-shirt, without pressing "calculate"
   await page.click('label:has(input[name=fabric][value="1"])');
-  assert.equal(await page.textContent('#result'), '6 שעות ו-30 דקות');
+  assert.equal(await page.textContent('#result'), '4 שעות ו-50 דקות');
   assert.deepEqual(errors, []);
   await context.close();
 });

@@ -64,10 +64,10 @@ test('below zero the laundry dries by sublimation: slower, without a jump at 0°
 
 test('the slowest part of each item: jeans, towel, T-shirt, moisture-wicking shirt', () => {
   const c = load();
-  close(c.waterLoad('jeans'), 0.6);
+  close(c.waterLoad('jeans'), 0.45, 1e-9);
   close(c.waterLoad(2), 0.3, 1e-9);
-  close(c.waterLoad(1), 0.2, 1e-9);
-  close(c.waterLoad(0.5), 0.1, 1e-9);
+  close(c.waterLoad(1), 0.15, 1e-9);
+  close(c.waterLoad(0.5), 0.075, 1e-9);
   assert.ok(c.waterLoad(1.01) > c.waterLoad(1) && c.waterLoad(2.01) > c.waterLoad(2));
   assert.ok(Number.isNaN(c.waterLoad('x')));
 });
@@ -107,8 +107,8 @@ test('forecastcalc says when it is below zero while drying', () => {
 
 test('calc returns hours, proportional to the water in the item', () => {
   const c = load();
-  close(c.calc(25, 50, 0, 1), 6.5, 0.1);
-  close(c.calc(25, 50, 0, 2), 1.5 * c.calc(25, 50, 0, 1), 1e-9);
+  close(c.calc(25, 50, 0, 1), 4.85, 0.05);
+  close(c.calc(25, 50, 0, 2), 2 * c.calc(25, 50, 0, 1), 1e-9);
   close(c.calc(25, 50, 0, 'jeans'), 3 * c.calc(25, 50, 0, 1), 1e-9);
 });
 
