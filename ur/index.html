@@ -1125,6 +1125,7 @@ function showHangingTime() {
              if (forecast.rain) {notes.push(msg("rain") + " " + msg("rainstart", formatTime(forecast.rainStart)));}
              notes.push(msg("rainprob", forecast.maxProb));
              if (forecast.windy) {notes.push(msg("windy"));}
+             if (hours !== Infinity && forecast.damp) {notes.push(msg("damp"));}
              if (forecast.frost) {notes.push(msg("frost"));}
             } else
             {
@@ -1137,6 +1138,7 @@ function showHangingTime() {
              if (indoor) {notes.push(msg(indoorAverage ? "indoorforecast" : "indoor"));}
              if (sun) {notes.push(msg("sunmanual"));}
              hours = calc(toCelsius(temp),humid,toKmh(wind),item);
+             if (hours !== Infinity && feelsDamp(humid)) {notes.push(msg("damp"));}
              if (toCelsius(temp) < 0) {notes.push(msg("frost"));}
              if (hours === Infinity) {notes.push(msg("nodry"));}
              else {notes.push(msg("dryby", formatTime(new Date(hang.getTime() + hours*3600*1000))));}

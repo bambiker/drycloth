@@ -468,6 +468,18 @@ test('the weather fields and the sun and forecast switches change the result rig
   await context.close();
 });
 
+test('in very humid air there is a drying time, and a note that the laundry still feels a little damp', async () => {
+  const { page, errors } = await open('/');
+  await page.fill('#temp', '15');
+  await page.fill('#humid', '90');
+  assert.notEqual(await page.textContent('#result'), '-');
+  assert.match(await page.textContent('#statusmsg'), /still feel a little damp/);
+  await page.fill('#humid', '60');
+  assert.doesNotMatch(await page.textContent('#statusmsg'), /still feel a little damp/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
 test('choosing an item before typing the weather does not show an error', async () => {
   const { page, errors } = await open('/');
   await page.click('label:has(input[name=fabric][value="1"])');

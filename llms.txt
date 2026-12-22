@@ -34,7 +34,7 @@
 - It calculates the last item to dry: on the middle clothesline, in the shade, with half of the wind of the outer ones.
 - Evaporation comes from the heat balance of a wet cloth (the balance behind the Penman equation): the cloth cools until the heat it gets from the air and the surroundings equals the heat the evaporation takes. The air between two rows of clothes gets humid and cold on its way, more so in light wind.
 - Water after the spin, for each side of the cloth: 0.1 kg per m² in a T-shirt and 0.3 in a towel or jeans, 1.5 times that in the seams and the waistband of shirts and jeans, which dry last.
-- The rate is constant until the moisture is 30% of the dry weight, and then slows down towards the moisture that cotton keeps in the air. The cloth is dry close to that moisture, and never with more than 12.5%, so above about 84% humidity it does not get dry.
+- The rate is constant until the moisture is 30% of the dry weight, and then slows down towards the moisture that cotton keeps in the air. The cloth is dry close to the moisture it keeps in the humidity of that hour, but not in an hour more humid than the average of the next 24 hours, so a humid night does not make it dry. In places that are always humid it still gets as dry as the air allows; above about 80% it says that the laundry still feels a little damp.
 - With the forecast, every hour is calculated with its own weather; the wind is taken at 1.5 m (half of the 10 m forecast wind).
 - Below 0°C the laundry freezes and dries by sublimation, with the saturation above ice instead of above water (Buck 1981) and the heat of sublimation (2.83 MJ/kg).
 - Optional direct sunlight is for an outer clothesline (only with the forecast): it adds the heat of the sun, and the whole wind.
