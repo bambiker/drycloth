@@ -237,15 +237,15 @@ test('choosing what is hung instead of the thickness', async () => {
   assert.equal(await page.textContent('#result'), '9 hours and 40 minutes'); // towel, the default
   await page.click('label:has(input[name=fabric][value="1"])');
   await page.click('#btncalc');
-  assert.equal(await page.textContent('#result'), '6 hours and 30 minutes'); // T-shirt
+  assert.equal(await page.textContent('#result'), '4 hours and 50 minutes'); // T-shirt
   assert.equal(await page.isVisible('#width'), false);
   await page.click('label:has(input[name=fabric][value=jeans])');
-  assert.equal(await page.textContent('#result'), '19 hours and 25 minutes'); // twice the towel, because of the seams
+  assert.equal(await page.textContent('#result'), '14 hours and 35 minutes'); // 1.5 times the towel, because of the seams
   await page.click('label:has(input[name=fabric][value=other])');
   assert.equal(await page.isVisible('#width'), true);
   await page.fill('#width', '1');
   await page.click('#btncalc');
-  assert.equal(await page.textContent('#result'), '6 hours and 30 minutes');
+  assert.equal(await page.textContent('#result'), '4 hours and 50 minutes');
   assert.deepEqual(errors, []);
   await page.close();
 
@@ -401,7 +401,7 @@ test('after the forecast the page goes to the hanging time, and a different item
   assert.notEqual(await page.evaluate(() => document.activeElement.id), 'hangtime');
   // a T-shirt, without pressing "calculate"
   await page.click('label:has(input[name=fabric][value="1"])');
-  assert.equal(await page.textContent('#result'), '6 שעות ו-30 דקות');
+  assert.equal(await page.textContent('#result'), '4 שעות ו-50 דקות');
   assert.deepEqual(errors, []);
   await context.close();
 });
@@ -428,6 +428,42 @@ test('the result says until when to take the laundry down before the rain, and w
   assert.match(notes, /17:4\d/); // dry
   assert.match(notes, /כדאי להוריד את הכביסה עד 19:00, לפני הגשם/);
   assert.match(notes, /היא תתייבש שוב בסביבות/);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('the weather fields and the sun and forecast switches change the result right away', async () => {
+  const context = await browser.newContext({ locale: 'en-GB', timezoneId: 'Europe/London', geolocation: { latitude: 32, longitude: 35 }, permissions: ['geolocation'] });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.route(url => !url.href.startsWith(base) && !url.href.includes('open-meteo'), route => route.abort());
+  const n = 168;
+  await page.route(/open-meteo/, route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ hourly: {
+    temperature_2m: Array(n).fill(25), relative_humidity_2m: Array(n).fill(50), precipitation: Array(n).fill(0),
+    precipitation_probability: Array(n).fill(0), wind_speed_10m: Array(n).fill(0), shortwave_radiation: Array(n).fill(600) } }) }));
+  await page.goto(base + '/');
+  const result = () => page.textContent('#result');
+  // typed by hand, without pressing "calculate"
+  await page.fill('#temp', '25');
+  assert.equal(await page.textContent('#statusmsg'), ''); // no error before the humidity is typed
+  await page.fill('#humid', '50');
+  assert.equal(await result(), '9 hours and 40 minutes');
+  await page.fill('#wind', '10');
+  const windy = await result();
+  assert.notEqual(windy, '9 hours and 40 minutes');
+  // the forecast, and the sun on and off
+  await page.click('#find-me');
+  await page.waitForFunction(() => document.getElementById('result').textContent === '9 hours and 40 minutes');
+  await page.click('label:has(#sun)');
+  assert.notEqual(await result(), '9 hours and 40 minutes');
+  await page.click('label:has(#sun)');
+  assert.equal(await result(), '9 hours and 40 minutes');
+  // other values by hand, and back to the forecast
+  await page.fill('#temp', '15');
+  assert.notEqual(await result(), '9 hours and 40 minutes');
+  await page.click('label:has(#useforecast)');
+  assert.equal(await result(), '9 hours and 40 minutes');
   assert.deepEqual(errors, []);
   await context.close();
 });

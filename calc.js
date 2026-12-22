@@ -925,11 +925,10 @@ function dryingRate(temp, humid, wind, radiation){
 }
 
 // kg of water after the spin for 1 m*m of each side, where the item dries last. item is the thickness in mm, or "jeans".
-// A shirt has 0.1 and jeans 0.3, twice that in the seams and the waistband; a towel (2 mm) has 0.3 and no seams.
+// A T-shirt (1 mm) has 0.1 and jeans 0.3, times SEAMS for the seams and the waistband; a towel (2 mm) has 0.3, no seams.
+var SEAMS = 1.5; // an estimate: thicker, but part of the water moves to the thin fabric next to the seam
 function waterLoad(item){
- if (item === "jeans") {return 0.6;}
- var mm = Number(item);
- return mm <= 1 ? 0.2 * mm : mm <= 2 ? 0.1 + 0.1 * mm : 0.15 * mm;
+ return item === "jeans" ? 0.3 * SEAMS : 0.15 * Number(item);
 }
 
 // kg of water that 1 kg of dry cotton keeps in air of this humidity

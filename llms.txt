@@ -33,7 +33,7 @@
 
 - It calculates the last item to dry: on the middle clothesline, in the shade, with half of the wind of the outer ones.
 - Evaporation comes from the heat balance of a wet cloth (the balance behind the Penman equation): the cloth cools until the heat it gets from the air and the surroundings equals the heat the evaporation takes. The air between two rows of clothes gets humid and cold on its way, more so in light wind.
-- Water after the spin, for each side of the cloth: 0.1 kg per m² in a T-shirt and 0.3 in a towel or jeans, doubled in the seams and the waistband of shirts and jeans, which dry last.
+- Water after the spin, for each side of the cloth: 0.1 kg per m² in a T-shirt and 0.3 in a towel or jeans, 1.5 times that in the seams and the waistband of shirts and jeans, which dry last.
 - The rate is constant until the moisture is 30% of the dry weight, and then slows down towards the moisture that cotton keeps in the air. The cloth is dry close to that moisture, and never with more than 12.5%, so above about 84% humidity it does not get dry.
 - With the forecast, every hour is calculated with its own weather; the wind is taken at 1.5 m (half of the 10 m forecast wind).
 - Below 0°C the laundry freezes and dries by sublimation, with the saturation above ice instead of above water (Buck 1981) and the heat of sublimation (2.83 MJ/kg).
@@ -44,10 +44,10 @@
 
 ## Example
 
-At 25°C (77°F), 50% relative humidity and no wind, a towel (2 mm) dries in about 10 hours, a T-shirt in about 6.5 hours and jeans in about 19 hours.
+At 25°C (77°F), 50% relative humidity and no wind, a towel (2 mm) dries in about 10 hours, a T-shirt in about 5 hours and jeans in about 14.5 hours.
 
 ## Rules of thumb
 
-- Towels, winter shirts and jeans: 2 mm, but jeans and winter shirts take about twice as long because of the seams. T-shirts: 1 mm. Moisture-wicking shirts: 0.5 mm effective thickness.
+- Towels, winter shirts and jeans: 2 mm, but jeans and winter shirts take about 1.5 times as long because of the seams. T-shirts: 1 mm. Moisture-wicking shirts: 0.5 mm effective thickness.
 - Indoors without heating: use the average temperature and humidity of day and night, and wind 0.
 - Indoors with heating: use the maximum (midday) temperature.
