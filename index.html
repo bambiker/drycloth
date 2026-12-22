@@ -957,11 +957,14 @@ document.getElementById("btncalc").addEventListener("click",doCalc);
 ["temp", "humid", "wind"].forEach(function(id) {
   document.getElementById(id).addEventListener("input", function() {
     document.querySelector('#useforecast').checked = false;
-    if (document.querySelector('#indoor').checked) {
-      if (id !== "wind") {indoorAverage = false;}
-      recalcIfReady();
-    }
+    if (id !== "wind") {indoorAverage = false;}
+    if (this.value !== "") {recalcIfReady();}
   });
+});
+
+// the sun and the forecast switches change the result right away
+["sun", "useforecast"].forEach(function(id) {
+  document.getElementById(id).addEventListener("change", function() {recalcIfReady();});
 });
 
 // add the site to the home screen or the desktop as an app:
