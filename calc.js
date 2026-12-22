@@ -9,9 +9,24 @@ var forecastStartHour; // index of the current hour in the forecast arrays
 var forecastBase; // the time of index 0 in the forecast arrays (ms)
 var units = defaultUnits(); // "metric" (°C, km/h) or "imperial" (°F, mph), what the user sees in the inputs
 
-var SUN_FACTOR = 0.25; // part of the sun radiation that is used for evaporation (clothes hang vertically and reflect part of it)
+// The drying model: a wet cloth on the middle clothesline, the last one to dry. None of these numbers was measured on
+// laundry yet; to fit them, weigh an item when it is dry, after the spin, and every half hour on the line.
+var SUN_FACTOR = 0.25; // part of the sun radiation that each side of the cloth takes (it hangs vertically and reflects part of it)
 var LATENT_HEAT = 2.45e6; // J/kg, energy to evaporate 1 kg of water
 var SUBLIMATION_HEAT = 2.83e6; // J/kg, energy to turn 1 kg of ice into vapor
+var AIR_HEAT = 1006; // J/(kg*K), heat capacity of air
+var AIR_DENSITY = 1.2; // kg/(m*m*m)
+var MIDDLE_WIND = 0.5; // part of the wind that gets to the middle clotheslines
+var MIDDLE_RADIATION = 0.5; // part of the heat radiation from the surroundings there: the clothes around are cold too
+var TURBULENCE = 1.25; // the wind is not smooth: between 1 (laminar flow) and 1.5
+var CLOTH_LENGTH = 0.5; // m, a garment along the wind
+var LINE_LENGTH = 2; // m, clothes along the wind
+var LINE_GAP = 0.2; // m, between clotheslines
+var STILL_AIR = 0.1; // m/s, the air always moves a little between the clothes
+var SPIN_MOISTURE = 0.6; // kg of water in 1 kg of dry cloth after the spin
+var CRITICAL_MOISTURE = 0.3; // below it the drying slows down
+var DRY_MARGIN = 0.02; // the cloth feels dry this close to the moisture it keeps in the air around it
+var DRY_MOISTURE = 0.125; // but never with more than this, so laundry does not become "dry" because the night is humid
 
 var messages = {
    rain: {
@@ -784,13 +799,17 @@ function forecastAverage(start, hours) {
 
 // width is the remaining water in mm, every hour the drying rate (mm/hour) of that hour is removed.
 // start is when the laundry is hung (a Date), without it: from the current hour
-function forecastcalc(width, sun, start){
+// item: the thickness in mm, or "jeans" (see waterLoad)
+function forecastcalc(item, sun, start){
 var totalhours = 0;
 var totalrain = 0;
 var rainStart = null;
 var maxProb = 0;
 var maxwind = 0;
 var frost = false;
+var load = waterLoad(item);
+var moisture = SPIN_MOISTURE;
+var dry = !(load > 0);
 var i = forecastStartHour;
 var hourPart = 1; // the part of the first hour that is left after hanging
 if (start)
@@ -801,13 +820,12 @@ if (start)
    if (i >= weekt2.length || weekt2[i] == null)
       {return {hours: Infinity, outOfRange: true, rain: false, rainStart: null, maxProb: 0, windy: false};}
 }
-while (width > 0)
+while (!dry)
 {
    if (i >= weekt2.length || weekt2[i] == null)
       {totalhours = Infinity; break;}
-   var rate = dryingRate(weekt2[i], weekrh2[i], weekwind10[i]/2); // I devide the wind by 2, because it's 1.5 meters height and not 10 meters
-   if (sun && weekradiation)
-      {rate = rate + sunRate(weekradiation[i], weekt2[i]);}
+   // I devide the wind by 2, because it's 1.5 meters height and not 10 meters
+   var rate = dryingRate(weekt2[i], weekrh2[i], weekwind10[i]/2, sun && weekradiation ? weekradiation[i] : null);
    totalrain = totalrain + weekprecipitation[i];
    if (weekprecipitation[i] > 0 && rainStart === null)
       {rainStart = forecastTime(i - 1);} // precipitation is the sum of the preceding hour
@@ -817,18 +835,13 @@ while (width > 0)
       {maxwind = weekwind10[i];}
    if (weekt2[i] < 0)
       {frost = true;}
-   if (rate * hourPart >= width)
-   {
-      totalhours = totalhours + width/rate;
-      width = 0;
-   } else
-   {
-      totalhours = totalhours + hourPart;
-      width = width - Math.max(rate, 0) * hourPart;
-   }
+   var step = dryStep(moisture, rate, weekrh2[i], load, hourPart);
+   dry = step.hours <= hourPart;
+   totalhours = totalhours + (dry ? step.hours : hourPart);
+   moisture = step.moisture;
    hourPart = 1;
    i = i + 1;
-} // end of while width>0
+} // end of while !dry
 
 var from = start || new Date();
 if (rainStart !== null && rainStart < from)
@@ -838,10 +851,10 @@ return {hours: totalhours, rain: totalrain > 0.1, rainStart: rainStart, maxProb:
 
 // After the laundry is dry, rain makes it wet again. If it rains within RAIN_WATCH_HOURS after the laundry is dry,
 // returns until when to take it down, and, if it stays out, when it is dry again: from the first hour without rain
-// it dries again like freshly hung laundry. (By the drying formula, laundry keeps drying at any humidity below 100%,
-// so humidity alone does not make it damp again.)
+// it dries again like freshly hung laundry. (Humidity
+// is already in the drying time: the cloth is dry only when it holds little water, whatever the humidity.)
 var RAIN_WATCH_HOURS = 24;
-function afterDry(width, sun, dryTime) {
+function afterDry(item, sun, dryTime) {
    var none = {takeDownBy: null, dryAgain: null};
    if (!weekt2 || !weekprecipitation) {return none;}
    var fromBase = (dryTime.getTime() - forecastTime(0).getTime()) / 3600000;
@@ -855,7 +868,7 @@ function afterDry(width, sun, dryTime) {
    if (takeDownBy < dryTime) {takeDownBy = dryTime;}
    for (var k = j + 1; k < weekt2.length && weekt2[k] != null; k++) {
       if (!(weekprecipitation[k] > 0.1)) {
-         var again = forecastcalc(width, sun, forecastTime(k - 1)); // the rain ended at the start of hour k - 1
+         var again = forecastcalc(item, sun, forecastTime(k - 1)); // the rain ended at the start of hour k - 1
          if (again.hours === Infinity) {break;}
          return {takeDownBy: takeDownBy, dryAgain: new Date(forecastTime(k - 1).getTime() + again.hours * 3600 * 1000)};
       }
@@ -863,37 +876,91 @@ function afterDry(width, sun, dryTime) {
    return {takeDownBy: takeDownBy, dryAgain: null};
 }
 
-// evaporation rate in kg/(m*m*hour), which is also mm per hour
-function dryingRate(temp,humid,wind){
+// saturation vapor pressure in Pa, above water, and above ice below zero (Buck 1981)
+function vaporPressure(temp, ice){
+ return ice ? 611.15 * Math.exp((23.036 - temp/333.7) * temp / (279.82 + temp))
+            : 611.21 * Math.exp((18.678 - temp/234.5) * temp / (257.14 + temp));
+}
+
+// kg of vapor in 1 kg of air
+function humidityRatio(pressure){
+ return 0.622 * pressure / (101325 - pressure);
+}
+
+// Evaporation from each side of a wet cloth, in kg/(m*m*hour), wind in km/h at the clothesline.
+// The evaporation cools the cloth below the air temperature, until the heat it gets from the air, the surroundings and
+// the sun is the heat the evaporation takes (the balance behind the Penman equation).
+// radiation in W/(m*m) is given for an outer clothesline in the sun, with the whole wind; without it, it is the middle one.
+function dryingRate(temp, humid, wind, radiation){
  temp = Number(temp);
- humid = Number(humid);
- wind = Number(wind)/3.6; //convert km/hour to m/s
- var area = 1; // m*m
+ var outer = radiation !== undefined && radiation !== null;
+ var speed = Math.max(Number(wind) || 0, 0) / 3.6 * (outer ? 1 : MIDDLE_WIND); // m/s
+ var sunHeat = outer ? SUN_FACTOR * Math.max(Number(radiation) || 0, 0) : 0;
 
- var BH = ((0.000002*temp**4)+(0.0002*temp**3)+(0.0095*temp**2)+(0.337*temp)+4.9034)/1000.0; // saturation absolute humidity, kg/kg
- // Below zero the water in the laundry freezes and the ice turns straight into vapor (sublimation). The air above ice
- // is saturated at a lower vapor pressure than above water, while the forecast humidity is relative to water, so the
- // laundry dries more slowly, and not at all when the humidity is above the ratio of the two (about 91% at -10°C).
- var surface = temp < 0 ? iceToWater(temp) : 1;
- return (25 + 19 * wind) * area * BH * Math.max(surface - humid/100.0, 0); //% kg/hour can add / 3600 for kg/s
+ // heat from the air, W/(m*m*K): 4 in still air, and flow along a plate in the wind
+ var plate = TURBULENCE * 0.664 * Math.sqrt(speed * CLOTH_LENGTH / 1.55e-5) * 0.89 * 0.026 / CLOTH_LENGTH;
+ var convection = Math.cbrt(Math.pow(4, 3) + Math.pow(plate, 3));
+ if (!outer) {
+    // the air between two rows of clothes gets humid and cold on its way
+    var ntu = 2 * convection / AIR_HEAT * LINE_LENGTH / (AIR_DENSITY * Math.max(speed, STILL_AIR) * LINE_GAP);
+    convection = convection * (1 - Math.exp(-ntu)) / ntu;
+ }
+ var surroundings = (outer ? 1 : MIDDLE_RADIATION) * 4 * 0.95 * 5.67e-8 * Math.pow(temp + 273.15, 3);
+
+ // the humidity of the forecast is relative to water, also below zero
+ var air = humidityRatio(Number(humid) / 100 * vaporPressure(temp, false));
+ function evaporation(cloth) { // kg/(m*m*s)
+    return convection / AIR_HEAT * (humidityRatio(vaporPressure(cloth, cloth < 0)) - air);
+ }
+ // find the temperature of the cloth; below zero it is frozen, and the ice turns straight into vapor (sublimation)
+ var low = temp - 40, high = temp + 60;
+ for (var n = 0; n < 50; n++) {
+    var cloth = (low + high) / 2;
+    var gets = (convection + surroundings) * (temp - cloth) + sunHeat;
+    if (gets > (cloth < 0 ? SUBLIMATION_HEAT : LATENT_HEAT) * evaporation(cloth)) {low = cloth;}
+    else {high = cloth;}
+ }
+ var rate = evaporation(low) * 3600;
+ return rate > 1e-6 ? rate : 0;
 }
 
-// the saturation vapor pressure above ice divided by the one above water, at a temperature below zero (Buck 1981)
-function iceToWater(temp){
- var water = 6.1121 * Math.exp((18.678 - temp/234.5) * temp / (257.14 + temp));
- var ice = 6.1115 * Math.exp((23.036 - temp/333.7) * temp / (279.82 + temp));
- return ice / water;
+// kg of water after the spin for 1 m*m of each side, where the item dries last. item is the thickness in mm, or "jeans".
+// A shirt has 0.1 and jeans 0.3, twice that in the seams and the waistband; a towel (2 mm) has 0.3 and no seams.
+function waterLoad(item){
+ if (item === "jeans") {return 0.6;}
+ var mm = Number(item);
+ return mm <= 1 ? 0.2 * mm : mm <= 2 ? 0.1 + 0.1 * mm : 0.15 * mm;
 }
 
-// extra evaporation from direct sun, radiation in W/(m*m), result in mm per hour
-function sunRate(radiation, temp){
- return SUN_FACTOR * Math.max(Number(radiation) || 0, 0) / (Number(temp) < 0 ? SUBLIMATION_HEAT : LATENT_HEAT) * 3600;
+// kg of water that 1 kg of dry cotton keeps in air of this humidity
+function airMoisture(humid){
+ var table = [[0, 0], [30, 0.04], [40, 0.05], [50, 0.06], [60, 0.07], [70, 0.085], [80, 0.105], [90, 0.15], [100, 0.25]];
+ humid = Math.min(Math.max(Number(humid), 0), 100);
+ for (var n = 1; humid > table[n][0]; n++) {}
+ var a = table[n - 1], b = table[n];
+ return a[1] + (b[1] - a[1]) * (humid - a[0]) / (b[0] - a[0]);
 }
 
-// hours (not rounded) to dry, Infinity if it will not dry
-function calc(temp,humid,wind,width){
- var rate = dryingRate(temp, humid, wind);
- if (!(rate > 0))
-    {return Infinity;}
- return Number(width) / rate;
+// Dries the cloth in constant weather. Returns the hours until it is dry (Infinity if never), and its moisture
+// (kg of water in 1 kg of dry cloth) after the given hours. The rate is constant down to CRITICAL_MOISTURE, and from
+// there it slows down towards the moisture of the air; in humid air an almost dry cloth takes some water back.
+function dryStep(moisture, rate, humid, load, hours){
+ var end = airMoisture(humid);
+ var target = Math.min(end + DRY_MARGIN, DRY_MOISTURE);
+ if (moisture <= target) {return {hours: 0, moisture: moisture};}
+ var perHour = rate * SPIN_MOISTURE / load;
+ if (!(perHour > 0)) {return {hours: Infinity, moisture: moisture};}
+ var constant = Math.max(moisture - CRITICAL_MOISTURE, 0) / perHour;
+ var from = Math.min(moisture, CRITICAL_MOISTURE);
+ var slowdown = perHour / (CRITICAL_MOISTURE - end);
+ var total = target > end ? constant + Math.log((from - end) / (target - end)) / slowdown : Infinity;
+ return {
+    hours: total,
+    moisture: hours < constant ? moisture - perHour * hours : end + (from - end) * Math.exp(-slowdown * (hours - constant))
+ };
+}
+
+// hours (not rounded) to dry on the middle clothesline, Infinity if it will not dry
+function calc(temp,humid,wind,item){
+ return dryStep(SPIN_MOISTURE, dryingRate(temp, humid, wind), humid, waterLoad(item), 0).hours;
 }

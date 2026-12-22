@@ -134,7 +134,7 @@ test('the language menu leads from every page to every language', async () => {
 });
 
 test('the calculator works in both languages', async () => {
-  for (const [url, expected] of [['/', '6 hours and 55 minutes'], ['/he/', '6 שעות ו-55 דקות']]) {
+  for (const [url, expected] of [['/', '9 hours and 40 minutes'], ['/he/', '9 שעות ו-40 דקות']]) {
     const { page, errors } = await open(url);
     await page.fill('#temp', '25');
     await page.fill('#humid', '50');
@@ -166,10 +166,10 @@ test('structured data (JSON-LD) is valid and its example matches the calculator'
     assert.equal(q['@type'], 'Question');
     assert.ok(q.name && q.acceptedAnswer.text);
   }
-  // llms.txt: "at 25°C, 50% humidity and no wind, a 2 mm towel dries in about 7 hours"
+  // llms.txt: "at 25°C, 50% humidity and no wind, a 2 mm towel dries in about 10 hours"
   const hours = await page.evaluate(() => calc(25, 50, 0, 2));
-  assert.equal(Math.round(hours), 7);
-  assert.match(fs.readFileSync(path.join(root, 'llms.txt'), 'utf8'), /about 7 hours/);
+  assert.equal(Math.round(hours), 10);
+  assert.match(fs.readFileSync(path.join(root, 'llms.txt'), 'utf8'), /about 10 hours/);
   await page.close();
 });
 
@@ -234,16 +234,18 @@ test('choosing what is hung instead of the thickness', async () => {
   await page.fill('#temp', '25');
   await page.fill('#humid', '50');
   await page.click('#btncalc');
-  assert.equal(await page.textContent('#result'), '6 hours and 55 minutes'); // towel, the default
+  assert.equal(await page.textContent('#result'), '9 hours and 40 minutes'); // towel, the default
   await page.click('label:has(input[name=fabric][value="1"])');
   await page.click('#btncalc');
-  assert.equal(await page.textContent('#result'), '3 hours and 25 minutes'); // T-shirt
+  assert.equal(await page.textContent('#result'), '6 hours and 30 minutes'); // T-shirt
   assert.equal(await page.isVisible('#width'), false);
+  await page.click('label:has(input[name=fabric][value=jeans])');
+  assert.equal(await page.textContent('#result'), '19 hours and 25 minutes'); // twice the towel, because of the seams
   await page.click('label:has(input[name=fabric][value=other])');
   assert.equal(await page.isVisible('#width'), true);
   await page.fill('#width', '1');
   await page.click('#btncalc');
-  assert.equal(await page.textContent('#result'), '3 hours and 25 minutes');
+  assert.equal(await page.textContent('#result'), '6 hours and 30 minutes');
   assert.deepEqual(errors, []);
   await page.close();
 
@@ -257,7 +259,7 @@ test('the hanging time is now by default and can be changed', async () => {
   const { page, errors } = await open('/');
   const now = await page.evaluate(() => [hangInput.value, localInputValue(new Date())]);
   assert.equal(now[0], now[1]);
-  // hang tomorrow at 08:00: a towel at 25°C and 50% takes about 6.9 hours, dry around 14:54
+  // hang tomorrow at 08:00: a towel at 25°C and 50% takes about 9.7 hours, dry around 17:42
   const tomorrow = await page.evaluate(() => {
     const d = new Date(Date.now() + 24 * 3600 * 1000);
     return localInputValue(d).slice(0, 10) + 'T08:00';
@@ -266,7 +268,7 @@ test('the hanging time is now by default and can be changed', async () => {
   await page.fill('#temp', '25');
   await page.fill('#humid', '50');
   await page.click('#btncalc');
-  assert.match(await page.textContent('#statusmsg'), /14:54/);
+  assert.match(await page.textContent('#statusmsg'), /17:42/);
   // back to now
   await page.click('#hangnow');
   assert.equal(await page.evaluate(() => hangInput.dataset.chosen), '');
@@ -391,7 +393,7 @@ test('after the forecast the page goes to the hanging time, and a different item
     precipitation_probability: Array(n).fill(0), wind_speed_10m: Array(n).fill(0), shortwave_radiation: Array(n).fill(0) } }) }));
   await page.goto(base + '/he/');
   await page.click('#find-me');
-  await page.waitForFunction(() => document.getElementById('result').textContent === '6 שעות ו-55 דקות');
+  await page.waitForFunction(() => document.getElementById('result').textContent === '9 שעות ו-40 דקות');
   // the hanging time is at the top of the screen, and the item choice and the whole result are on the screen too
   await page.waitForFunction(() => Math.abs(document.querySelector('.field.hang').getBoundingClientRect().top - 12) < 20);
   assert.ok(await page.evaluate(() => document.querySelector('.fabric').getBoundingClientRect().bottom <= window.innerHeight));
@@ -399,7 +401,7 @@ test('after the forecast the page goes to the hanging time, and a different item
   assert.notEqual(await page.evaluate(() => document.activeElement.id), 'hangtime');
   // a T-shirt, without pressing "calculate"
   await page.click('label:has(input[name=fabric][value="1"])');
-  assert.equal(await page.textContent('#result'), '3 שעות ו-25 דקות');
+  assert.equal(await page.textContent('#result'), '6 שעות ו-30 דקות');
   assert.deepEqual(errors, []);
   await context.close();
 });
@@ -421,9 +423,9 @@ test('the result says until when to take the laundry down before the rain, and w
     precipitation_probability: Array(n).fill(0), wind_speed_10m: Array(n).fill(0), shortwave_radiation: Array(n).fill(0) } }) }));
   await page.goto(base + '/he/');
   await page.click('#find-me');
-  await page.waitForFunction(() => document.getElementById('result').textContent === '6 שעות ו-55 דקות');
+  await page.waitForFunction(() => document.getElementById('result').textContent === '9 שעות ו-40 דקות');
   const notes = await page.textContent('#statusmsg');
-  assert.match(notes, /14:5\d/); // dry
+  assert.match(notes, /17:4\d/); // dry
   assert.match(notes, /כדאי להוריד את הכביסה עד 19:00, לפני הגשם/);
   assert.match(notes, /היא תתייבש שוב בסביבות/);
   assert.deepEqual(errors, []);
@@ -450,7 +452,7 @@ test('drying indoors without the forecast: no wind, and the wind comes back when
   await page.click('label:has(#indoor)');
   assert.equal(await page.inputValue('#wind'), '0');
   assert.equal(await page.isDisabled('#sun'), true);
-  assert.equal(await page.textContent('#result'), '6 hours and 55 minutes'); // 25°C, 50%, no wind, towel
+  assert.equal(await page.textContent('#result'), '9 hours and 40 minutes'); // 25°C, 50%, no wind, towel
   assert.match(await page.textContent('#statusmsg'), /check heating/);
   // a fan, calculated right away
   await page.fill('#wind', '5');
@@ -478,7 +480,7 @@ test('drying indoors takes the 24 hour average from the forecast once, then heat
   await page.goto(base + '/he/');
   // turning it on loads the forecast and fills its average once
   await page.click('label:has(#indoor)');
-  await page.waitForFunction(() => document.getElementById('result').textContent === '6 שעות ו-55 דקות');
+  await page.waitForFunction(() => document.getElementById('result').textContent === '9 שעות ו-40 דקות');
   assert.equal(await page.inputValue('#temp'), '25');
   assert.equal(await page.inputValue('#humid'), '50');
   assert.equal(await page.inputValue('#wind'), '0');
@@ -661,12 +663,12 @@ const texts = {};
 vm.createContext(texts);
 vm.runInContext(fs.readFileSync(path.join(root, 'lang.js'), 'utf8') + '\nthis.translations = translations;', texts);
 for (const [lang, duration] of [
-  ['de', '6 Stunden und 55 Minuten'], ['it', '6 ore e 55 minuti'], ['es', '6 horas y 55 minutos'], ['pt', '6 horas e 55 minutos'],
-  ['fr', '6 heures et 55 minutes'], ['ja', '6時間55分'], ['pl', '6 godzin i 55 minut'], ['el', '6 ώρες και 55 λεπτά'],
-  ['tr', '6 saat 55 dakika'], ['ar', '6 ساعات و55 دقيقة'], ['tl', '6 oras at 55 minuto'], ['hi', '6 घंटे 55 मिनट'],
-  ['id', '6 jam 55 menit'], ['vi', '6 giờ 55 phút'], ['th', '6 ชั่วโมง 55 นาที'], ['nl', '6 uur en 55 minuten'],
-  ['zh', '6小时55分钟'], ['zh-tw', '6小時55分鐘'], ['ru', '6 часов и 55 минут'], ['uk', '6 годин і 55 хвилин'],
-  ['ko', '6시간 55분'], ['ur', '6 گھنٹے اور 55 منٹ'], ['bn', '6 ঘণ্টা 55 মিনিট'],
+  ['de', '9 Stunden und 40 Minuten'], ['it', '9 ore e 40 minuti'], ['es', '9 horas y 40 minutos'], ['pt', '9 horas e 40 minutos'],
+  ['fr', '9 heures et 40 minutes'], ['ja', '9時間40分'], ['pl', '9 godzin i 40 minut'], ['el', '9 ώρες και 40 λεπτά'],
+  ['tr', '9 saat 40 dakika'], ['ar', '9 ساعات و40 دقيقة'], ['tl', '9 oras at 40 minuto'], ['hi', '9 घंटे 40 मिनट'],
+  ['id', '9 jam 40 menit'], ['vi', '9 giờ 40 phút'], ['th', '9 ชั่วโมง 40 นาที'], ['nl', '9 uur en 40 minuten'],
+  ['zh', '9小时40分钟'], ['zh-tw', '9小時40分鐘'], ['ru', '9 часов и 40 минут'], ['uk', '9 годин і 40 хвилин'],
+  ['ko', '9시간 40분'], ['ur', '9 گھنٹے اور 40 منٹ'], ['bn', '9 ঘণ্টা 40 মিনিট'],
 ]) {
   const { title, heading } = texts.translations[lang];
   test(`/${lang}/ is in its language, in Celsius, and the calculator works`, async () => {

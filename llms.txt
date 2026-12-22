@@ -31,20 +31,23 @@
 
 ## How it works
 
-- Evaporation rate (kg per m² per hour, which is also mm of water per hour): (25 + 19 × wind in m/s) × saturation humidity × (1 − relative humidity), the standard formula for evaporation from a water surface.
-- The whole thickness of the item is used: most clothes have a front and a back, so each side of the item dries its own layer.
-- With the forecast, the rate of every hour is subtracted until the laundry is dry; the wind is taken at 1.5 m (half of the 10 m forecast wind).
-- Below 0°C the laundry freezes and dries by sublimation: the same formula, with the saturation above ice instead of above water (Buck 1981), while the forecast humidity stays relative to water. So it dries more slowly, and not at all when the humidity is above their ratio (about 91% at −10°C). The sun uses the heat of sublimation (2.83 MJ/kg).
-- Optional direct sunlight adds evaporation from the solar radiation (only with the forecast; inner clotheslines are usually shaded).
+- It calculates the last item to dry: on the middle clothesline, in the shade, with half of the wind of the outer ones.
+- Evaporation comes from the heat balance of a wet cloth (the balance behind the Penman equation): the cloth cools until the heat it gets from the air and the surroundings equals the heat the evaporation takes. The air between two rows of clothes gets humid and cold on its way, more so in light wind.
+- Water after the spin, for each side of the cloth: 0.1 kg per m² in a T-shirt and 0.3 in a towel or jeans, doubled in the seams and the waistband of shirts and jeans, which dry last.
+- The rate is constant until the moisture is 30% of the dry weight, and then slows down towards the moisture that cotton keeps in the air. The cloth is dry close to that moisture, and never with more than 12.5%, so above about 84% humidity it does not get dry.
+- With the forecast, every hour is calculated with its own weather; the wind is taken at 1.5 m (half of the 10 m forecast wind).
+- Below 0°C the laundry freezes and dries by sublimation, with the saturation above ice instead of above water (Buck 1981) and the heat of sublimation (2.83 MJ/kg).
+- Optional direct sunlight is for an outer clothesline (only with the forecast): it adds the heat of the sun, and the whole wind.
+- The parameters are estimates from the literature and were not measured on laundry.
 - It warns about rain before the laundry dries, the chance of rain, and strong wind (above 12 km/h at 10 m).
-- If rain is expected within 24 hours after the laundry is dry, it says until when to take it down, and, if it stays out, when it is dry again after the rain (like freshly hung laundry). Humidity alone does not make dry laundry wet again in this model: by the formula, laundry keeps drying at any humidity below 100%.
+- If rain is expected within 24 hours after the laundry is dry, it says until when to take it down, and, if it stays out, when it is dry again after the rain (like freshly hung laundry).
 
 ## Example
 
-At 25°C (77°F), 50% relative humidity and no wind, a towel (2 mm) dries in about 7 hours.
+At 25°C (77°F), 50% relative humidity and no wind, a towel (2 mm) dries in about 10 hours, a T-shirt in about 6.5 hours and jeans in about 19 hours.
 
 ## Rules of thumb
 
-- Towels, winter shirts and jeans: 2 mm. T-shirts: 1 mm. Moisture-wicking shirts: 0.5 mm effective thickness.
+- Towels, winter shirts and jeans: 2 mm, but jeans and winter shirts take about twice as long because of the seams. T-shirts: 1 mm. Moisture-wicking shirts: 0.5 mm effective thickness.
 - Indoors without heating: use the average temperature and humidity of day and night, and wind 0.
 - Indoors with heating: use the maximum (midday) temperature.
