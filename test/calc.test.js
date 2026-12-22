@@ -37,29 +37,62 @@ function forecast(c, { temp = 25, humid = 50, wind10 = 0, precip = 0, prob = 0, 
 const close = (actual, expected, tolerance = 0.01) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} is not close to ${expected}`);
 
-test('dryingRate is faster with heat and wind, and zero at 100% humidity', () => {
+test('dryingRate is faster with heat, wind and dry air, and zero at 100% humidity', () => {
   const c = load();
-  close(c.dryingRate(25, 50, 0), 0.29, 0.005);
+  close(c.dryingRate(25, 50, 0), 0.046, 0.002);
   assert.ok(c.dryingRate(30, 50, 0) > c.dryingRate(20, 50, 0));
   assert.ok(c.dryingRate(25, 50, 10) > c.dryingRate(25, 50, 0));
   assert.ok(c.dryingRate(25, 30, 0) > c.dryingRate(25, 70, 0));
   assert.equal(c.dryingRate(25, 100, 0), 0);
 });
 
-test('below zero the laundry dries by sublimation: slower, continuous at 0°C, and not at all in very humid air', () => {
+test('an outer clothesline dries faster than the middle one, also without sun, and faster in the sun', () => {
   const c = load();
-  // the same at 0°C from both sides
-  close(c.dryingRate(-0.001, 70, 7), c.dryingRate(0, 70, 7), 1e-4);
-  // above ice the air is saturated at a lower pressure than above water (Buck): about 0.91 at -10°C
-  close(c.iceToWater(-10), 0.907, 0.003);
-  // -5°C, 70%, 2 m/s dries about 2.5 times slower than +5°C, 70%
+  assert.ok(c.dryingRate(25, 50, 10, 0) > c.dryingRate(25, 50, 10));
+  assert.ok(c.dryingRate(25, 50, 10, 600) > c.dryingRate(25, 50, 10, 0));
+});
+
+test('below zero the laundry dries by sublimation: slower, without a jump at 0°C, and not at all in very humid air', () => {
+  const c = load();
+  close(c.vaporPressure(-10, true) / c.vaporPressure(-10, false), 0.907, 0.003);
+  close(c.dryingRate(-0.01, 70, 7), c.dryingRate(0.01, 70, 7), 1e-3);
   const ratio = c.dryingRate(5, 70, 7.2) / c.dryingRate(-5, 70, 7.2);
-  assert.ok(ratio > 2 && ratio < 3, `ratio ${ratio}`);
-  // at -10°C and 92% the laundry does not dry (frost forms instead)
+  assert.ok(ratio > 1.5 && ratio < 3, `ratio ${ratio}`);
   assert.equal(c.dryingRate(-10, 92, 10), 0);
   assert.equal(c.calc(-10, 92, 10, 2), Infinity);
-  // the sun takes more energy to turn ice into vapor
-  close(c.sunRate(500, -5) / c.sunRate(500, 5), 2.45 / 2.83, 0.001);
+});
+
+test('the slowest part of each item: jeans, towel, T-shirt, moisture-wicking shirt', () => {
+  const c = load();
+  close(c.waterLoad('jeans'), 0.6);
+  close(c.waterLoad(2), 0.3, 1e-9);
+  close(c.waterLoad(1), 0.2, 1e-9);
+  close(c.waterLoad(0.5), 0.1, 1e-9);
+  assert.ok(c.waterLoad(1.01) > c.waterLoad(1) && c.waterLoad(2.01) > c.waterLoad(2));
+  assert.ok(Number.isNaN(c.waterLoad('x')));
+});
+
+test('drying slows down at the end, and splitting the time does not change it', () => {
+  const c = load();
+  const rate = 0.1, load1 = 0.2;
+  const whole = c.dryStep(c.SPIN_MOISTURE, rate, 50, load1, 0).hours;
+  assert.ok(whole > (c.SPIN_MOISTURE - 0.08) / (rate * c.SPIN_MOISTURE / load1)); // longer than at a constant rate
+  let moisture = c.SPIN_MOISTURE, hours = 0;
+  for (;;) {
+    const step = c.dryStep(moisture, rate, 50, load1, 0.25);
+    if (step.hours <= 0.25) {hours += step.hours; break;}
+    hours += 0.25;
+    moisture = step.moisture;
+  }
+  close(hours, whole, 1e-9);
+});
+
+test('damp laundry is not dry just because the night gets humid, and it takes some water back', () => {
+  const c = load();
+  const step = c.dryStep(0.13, 0.02, 95, 0.2, 5);
+  assert.equal(step.hours, Infinity);
+  assert.ok(step.moisture > 0.13 && step.moisture < c.airMoisture(95));
+  assert.equal(c.calc(15, 90, 5, 1), Infinity);
 });
 
 test('forecastcalc says when it is below zero while drying', () => {
@@ -72,10 +105,11 @@ test('forecastcalc says when it is below zero while drying', () => {
   assert.equal(c.forecastcalc(1, false).frost, false);
 });
 
-test('calc returns hours, proportional to the thickness', () => {
+test('calc returns hours, proportional to the water in the item', () => {
   const c = load();
-  close(c.calc(25, 50, 0, 1), 3.45, 0.01);
-  close(c.calc(25, 50, 0, 2), 2 * c.calc(25, 50, 0, 1), 1e-9);
+  close(c.calc(25, 50, 0, 1), 6.5, 0.1);
+  close(c.calc(25, 50, 0, 2), 1.5 * c.calc(25, 50, 0, 1), 1e-9);
+  close(c.calc(25, 50, 0, 'jeans'), 3 * c.calc(25, 50, 0, 1), 1e-9);
 });
 
 test('calc returns Infinity when the laundry will not dry', () => {
@@ -141,7 +175,7 @@ test('afterDry: take the laundry down before rain that comes after it is dry, an
   assert.ok(Math.abs(after.dryAgain.getTime() - expected) < 1000);
 });
 
-test('afterDry: humidity alone does not make dry laundry damp again, and far rain is not mentioned', () => {
+test('afterDry: humidity alone gives no take-down time, and far rain is not mentioned', () => {
   const c = load();
   // dry at 04:18 on a humid night: it dried in this humidity, so there is nothing to take it down for
   forecast(c, { humid: 90 });
@@ -231,9 +265,7 @@ test('direct sunlight is optional and shortens drying', () => {
   const sun = c.forecastcalc(1, true).hours;
   close(shade, c.calc(25, 50, 0, 1), 1e-9);
   assert.ok(sun < shade);
-  close(sun, 1 / (c.dryingRate(25, 50, 0) + c.sunRate(600)), 1e-9);
-  assert.equal(c.sunRate(0), 0);
-  assert.equal(c.sunRate(null), 0);
+  close(sun, c.dryStep(c.SPIN_MOISTURE, c.dryingRate(25, 50, 0, 600), 50, c.waterLoad(1), 0).hours, 1e-9);
 });
 
 test('formatDuration in English', () => {

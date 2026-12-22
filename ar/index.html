@@ -537,10 +537,13 @@ input[type="datetime-local"]:focus { border-color: var(--navy-2); outline: none;
 .fabric legend { font-weight: 500; margin-bottom: 10px; padding: 0; }
 .fabric-options {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
 }
-@media (max-width: 640px) { .fabric-options { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .fabric-options { grid-template-columns: 1fr 1fr; }
+  .fabric-options label:last-child { grid-column: 1 / -1; }
+}
 .fabric-options label {
   display: flex;
   flex-direction: column;
@@ -783,7 +786,8 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <fieldset class="fabric">
         <legend data-i18n="fabric">ماذا تنشر؟ اختر القطعة الأسمك:</legend>
         <div class="fabric-options">
-          <label><input type="radio" name="fabric" value="2" checked><span data-i18n="fabric2">منشفة أو جينز أو كنزة شتوية</span><small data-i18n="mm2">2 mm</small></label>
+          <label><input type="radio" name="fabric" value="jeans"><span data-i18n="fabricjeans">جينز أو كنزة شتوية</span><small data-i18n="mm2">2 mm</small></label>
+          <label><input type="radio" name="fabric" value="2" checked><span data-i18n="fabric2">منشفة</span><small data-i18n="mm2">2 mm</small></label>
           <label><input type="radio" name="fabric" value="1"><span data-i18n="fabric1">تيشيرت</span><small data-i18n="mm1">1 mm</small></label>
           <label><input type="radio" name="fabric" value="0.5"><span data-i18n="fabric05">تيشيرت رياضي</span><small data-i18n="mm05">0.5 mm</small></label>
           <label><input type="radio" name="fabric" value="other"><span data-i18n="fabricother">سُمك آخر</span><small data-i18n="mmother">mm</small></label>
@@ -1088,7 +1092,7 @@ function showHangingTime() {
          var humid = document.getElementById("humid").value;
          var fabric = document.querySelector('input[name="fabric"]:checked').value;
          // the whole thickness: most clothes have a front and a back, so each side of the item dries its own layer
-         var width = Number(fabric === "other" ? document.getElementById("width").value : fabric);
+         var item = fabric === "jeans" ? fabric : Number(fabric === "other" ? document.getElementById("width").value : fabric);
          var hang = hangTime();
          var wind = document.getElementById("wind").value;
          const elem = document.querySelector('#useforecast')
@@ -1104,14 +1108,14 @@ function showHangingTime() {
 
          if (!indoor && elem.checked && weekt2)
             {
-             const forecast = forecastcalc(width, sun, hang);
+             const forecast = forecastcalc(item, sun, hang);
              hours = forecast.hours;
              if (forecast.outOfRange) {notes.push(msg("outofrange"));}
              else if (hours === Infinity) {notes.push(msg("nodryforecast"));}
              else {
                 const dry = new Date(hang.getTime() + hours*3600*1000);
                 notes.push(msg("dryby", formatTime(dry)));
-                const after = afterDry(width, sun, dry);
+                const after = afterDry(item, sun, dry);
                 if (after.takeDownBy) {notes.push(msg("takedown", formatTime(after.takeDownBy)));}
                 if (after.dryAgain) {notes.push(msg("dryagain", formatTime(after.dryAgain)));}
              }
@@ -1121,7 +1125,7 @@ function showHangingTime() {
              if (forecast.frost) {notes.push(msg("frost"));}
             } else
             {
-             if (temp === "" || humid === "" || wind === "" || !(width > 0) || humid < 0 || humid > 100)
+             if (temp === "" || humid === "" || wind === "" || !(waterLoad(item) > 0) || humid < 0 || humid > 100)
                 {
                  statusmsg.innerHTML = msg("badinput");
                  return;
@@ -1129,7 +1133,7 @@ function showHangingTime() {
              if (elem.checked) {notes.push(msg("noforecast"));}
              if (indoor) {notes.push(msg(indoorAverage ? "indoorforecast" : "indoor"));}
              if (sun) {notes.push(msg("sunmanual"));}
-             hours = calc(toCelsius(temp),humid,toKmh(wind),width);
+             hours = calc(toCelsius(temp),humid,toKmh(wind),item);
              if (toCelsius(temp) < 0) {notes.push(msg("frost"));}
              if (hours === Infinity) {notes.push(msg("nodry"));}
              else {notes.push(msg("dryby", formatTime(new Date(hang.getTime() + hours*3600*1000))));}
