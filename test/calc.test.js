@@ -89,10 +89,36 @@ test('drying slows down at the end, and splitting the time does not change it', 
 
 test('damp laundry is not dry just because the night gets humid, and it takes some water back', () => {
   const c = load();
-  const step = c.dryStep(0.13, 0.02, 95, 0.2, 5);
+  const step = c.dryStep(0.13, 0.02, 95, 0.2, 5, true); // a humid hour
   assert.equal(step.hours, Infinity);
   assert.ok(step.moisture > 0.13 && step.moisture < c.airMoisture(95));
-  assert.equal(c.calc(15, 90, 5, 1), Infinity);
+  // humid nights and dry days: it is dry in a dry hour
+  forecast(c, { temp: 20, humid: 50 });
+  c.weekrh2 = c.weekrh2.map((h, i) => (i % 24 < 12 ? 95 : 45));
+  for (const item of ['jeans', 2, 1, 0.5]) {
+    const hour = c.forecastcalc(item, false, c.forecastTime(17)).hours + 17;
+    assert.ok(hour % 24 >= 12, `${item} dry at hour ${hour}`);
+  }
+});
+
+test('a humid night after a dry day does not make the laundry dry earlier', () => {
+  const c = load();
+  forecast(c);
+  c.weekrh2 = c.weekrh2.map((h, i) => (i >= 17 && i < 30 ? 92 : 50));
+  close(c.forecastcalc(2, false, c.forecastTime(6)).hours, c.calc(25, 50, 0, 2), 1e-9);
+});
+
+test('where the air is always humid the laundry dries slowly, as much as the air allows, and it says so', () => {
+  const c = load();
+  assert.ok(c.calc(15, 90, 5, 1) < Infinity);
+  assert.ok(c.calc(15, 90, 5, 1) > c.calc(15, 80, 5, 1));
+  assert.ok(c.calc(15, 95, 5, 1) > c.calc(15, 90, 5, 1));
+  forecast(c, { temp: 15, humid: 90, wind10: 10 });
+  const result = c.forecastcalc(1, false);
+  close(result.hours, c.calc(15, 90, 5, 1), 1e-9);
+  assert.equal(result.damp, true);
+  forecast(c);
+  assert.equal(c.forecastcalc(1, false).damp, false);
 });
 
 test('forecastcalc says when it is below zero while drying', () => {

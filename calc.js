@@ -26,7 +26,8 @@ var STILL_AIR = 0.1; // m/s, the air always moves a little between the clothes
 var SPIN_MOISTURE = 0.6; // kg of water in 1 kg of dry cloth after the spin
 var CRITICAL_MOISTURE = 0.3; // below it the drying slows down
 var DRY_MARGIN = 0.02; // the cloth feels dry this close to the moisture it keeps in the air around it
-var DRY_MOISTURE = 0.125; // but never with more than this, so laundry does not become "dry" because the night is humid
+var HUMID_HOUR = 2; // %, an hour this much more humid than the average of the next 24 hours is a humid hour
+var DAMP_MOISTURE = 0.125; // laundry that is as dry as humid air allows, but with more than this, still feels a little damp
 
 var messages = {
    rain: {
@@ -217,6 +218,33 @@ var messages = {
       ko: "영하에서는 빨래가 얼어서 천천히 마릅니다. 언 빨래는 뻣뻣하고 젖은 느낌이 나니, 실내에서 녹인 뒤 말랐는지 확인하세요.",
       ur: "نقطۂ انجماد سے نیچے کپڑے جم جاتے ہیں اور آہستہ سوکھتے ہیں۔ جمے ہوئے کپڑے اکڑے ہوئے اور گیلے لگتے ہیں: گھر کے اندر برف پگھلنے کے بعد دیکھ لیں کہ سوکھ گئے ہیں یا نہیں۔",
       bn: "হিমাঙ্কের নিচে কাপড় জমে যায় আর ধীরে শুকায়। জমে যাওয়া কাপড় শক্ত আর ভেজা লাগে: ঘরের ভেতরে বরফ গলার পর দেখে নিন শুকিয়েছে কি না।"
+   },
+   damp: {
+      en: "The air is very humid, so the laundry will still feel a little damp. Finish drying it in a heated room before putting it away.",
+      he: "האוויר לח מאוד, ולכן הכביסה עדיין תרגיש קצת לחה. כדאי לסיים את הייבוש בחדר מחומם לפני שמכניסים לארון.",
+      de: "Die Luft ist sehr feucht, deshalb fühlt sich die Wäsche noch leicht klamm an. Trocknen Sie sie in einem geheizten Raum fertig, bevor Sie sie wegräumen.",
+      it: "L’aria è molto umida, quindi il bucato resterà un po’ umido al tatto. Finisci di asciugarlo in una stanza riscaldata prima di riporlo.",
+      es: "El aire es muy húmedo, así que la ropa aún se notará un poco húmeda. Termina de secarla en una habitación con calefacción antes de guardarla.",
+      pt: "O ar está muito úmido, então a roupa ainda vai parecer um pouco úmida. Termine de secá-la em um cômodo aquecido antes de guardar.",
+      fr: "L’air est très humide, le linge restera donc légèrement humide au toucher. Finissez de le sécher dans une pièce chauffée avant de le ranger.",
+      ja: "空気がとても湿っているため、洗濯物は少し湿った感じが残ります。しまう前に、暖房した部屋で仕上げに乾かしましょう。",
+      pl: "Powietrze jest bardzo wilgotne, więc pranie nadal będzie lekko wilgotne w dotyku. Dosusz je w ogrzewanym pomieszczeniu, zanim je schowasz.",
+      el: "Ο αέρας είναι πολύ υγρός, γι’ αυτό τα ρούχα θα είναι ακόμα λίγο υγρά στην αφή. Στεγνώστε τα τελείως σε ζεστό δωμάτιο πριν τα φυλάξετε.",
+      tr: "Hava çok nemli, bu yüzden çamaşır hâlâ hafif nemli hissedilir. Kaldırmadan önce ısıtılan bir odada kurutmayı tamamlayın.",
+      ar: "الهواء رطب جدًا، لذلك سيبقى ملمس الغسيل رطبًا قليلًا. أكمل تجفيفه في غرفة مدفأة قبل وضعه في الخزانة.",
+      tl: "Napakahalumigmig ng hangin, kaya medyo basa pa rin sa hipo ang labada. Tapusin ang pagpapatuyo sa mainit at tuyong silid bago itabi.",
+      hi: "हवा में नमी बहुत ज़्यादा है, इसलिए कपड़े छूने पर थोड़े नम लगेंगे। अलमारी में रखने से पहले उन्हें किसी गर्म कमरे में पूरी तरह सुखा लें।",
+      id: "Udara sangat lembap, jadi cucian masih akan terasa sedikit lembap. Keringkan sampai tuntas di ruangan yang hangat dan kering sebelum disimpan.",
+      vi: "Không khí rất ẩm nên quần áo vẫn sẽ hơi ẩm khi chạm vào. Hãy phơi thêm trong phòng ấm và khô trước khi cất vào tủ.",
+      th: "อากาศชื้นมาก ผ้าจึงยังรู้สึกชื้นเล็กน้อย ควรตากต่อในห้องที่อุ่นและแห้งก่อนเก็บเข้าตู้",
+      nl: "De lucht is erg vochtig, dus de was voelt nog een beetje klam aan. Laat hem in een verwarmde kamer verder drogen voordat je hem opbergt.",
+      zh: "空气非常潮湿，衣服摸起来仍会有点潮。收进衣柜前，请在温暖干燥的房间里彻底晾干。",
+      "zh-tw": "空氣非常潮濕，衣服摸起來仍會有點潮。收進衣櫃前，請在溫暖乾燥的房間裡徹底晾乾。",
+      ru: "Воздух очень влажный, поэтому бельё останется чуть влажным на ощупь. Досушите его в отапливаемой комнате, прежде чем убирать в шкаф.",
+      uk: "Повітря дуже вологе, тому білизна ще буде трохи вологою на дотик. Досушіть її в опалюваній кімнаті, перш ніж ховати в шафу.",
+      ko: "공기가 매우 습해서 빨래가 여전히 조금 눅눅하게 느껴집니다. 옷장에 넣기 전에 따뜻한 방에서 마저 말리세요.",
+      ur: "ہوا میں نمی بہت زیادہ ہے، اس لیے کپڑے چھونے پر ہلکے نم محسوس ہوں گے۔ الماری میں رکھنے سے پہلے انہیں کسی گرم کمرے میں پوری طرح سکھا لیں۔",
+      bn: "বাতাস খুব আর্দ্র, তাই কাপড় ছুঁলে একটু ভেজা ভেজা লাগবে। আলমারিতে রাখার আগে গরম ও শুকনো ঘরে পুরোপুরি শুকিয়ে নিন।"
    },
    windy: {
       en: "It looks like it will be windy. Please use extra clothespins (clothes pegs).",
@@ -807,6 +835,7 @@ var rainStart = null;
 var maxProb = 0;
 var maxwind = 0;
 var frost = false;
+var humidity;
 var load = waterLoad(item);
 var moisture = SPIN_MOISTURE;
 var dry = !(load > 0);
@@ -835,7 +864,9 @@ while (!dry)
       {maxwind = weekwind10[i];}
    if (weekt2[i] < 0)
       {frost = true;}
-   var step = dryStep(moisture, rate, weekrh2[i], load, hourPart);
+   var humidHour = weekrh2[i] > averageHumidity(i, 24) + HUMID_HOUR;
+   var step = dryStep(moisture, rate, weekrh2[i], load, hourPart, humidHour);
+   humidity = weekrh2[i];
    dry = step.hours <= hourPart;
    totalhours = totalhours + (dry ? step.hours : hourPart);
    moisture = step.moisture;
@@ -846,13 +877,13 @@ while (!dry)
 var from = start || new Date();
 if (rainStart !== null && rainStart < from)
    {rainStart = from;}
-return {hours: totalhours, rain: totalrain > 0.1, rainStart: rainStart, maxProb: maxProb, windy: maxwind > 12, frost: frost};
+return {hours: totalhours, rain: totalrain > 0.1, rainStart: rainStart, maxProb: maxProb, windy: maxwind > 12, frost: frost, damp: feelsDamp(humidity)};
 }
 
 // After the laundry is dry, rain makes it wet again. If it rains within RAIN_WATCH_HOURS after the laundry is dry,
 // returns until when to take it down, and, if it stays out, when it is dry again: from the first hour without rain
 // it dries again like freshly hung laundry. (Humidity
-// is already in the drying time: the cloth is dry only when it holds little water, whatever the humidity.)
+// is already in the drying time, see dryStep.)
 var RAIN_WATCH_HOURS = 24;
 function afterDry(item, sun, dryTime) {
    var none = {takeDownBy: null, dryAgain: null};
@@ -940,19 +971,33 @@ function airMoisture(humid){
  return a[1] + (b[1] - a[1]) * (humid - a[0]) / (b[0] - a[0]);
 }
 
+// the average humidity of the hours of the forecast from index i
+function averageHumidity(i, hours){
+ var sum = 0, n = 0;
+ for (var j = i; j < i + hours && j < weekrh2.length && weekrh2[j] != null; j++) {sum = sum + weekrh2[j]; n = n + 1;}
+ return n > 0 ? sum / n : 100;
+}
+
+// true if laundry that is as dry as this air allows still feels a little damp
+function feelsDamp(humid){
+ return airMoisture(humid) + DRY_MARGIN > DAMP_MOISTURE;
+}
+
 // Dries the cloth in constant weather. Returns the hours until it is dry (Infinity if never), and its moisture
 // (kg of water in 1 kg of dry cloth) after the given hours. The rate is constant down to CRITICAL_MOISTURE, and from
 // there it slows down towards the moisture of the air; in humid air an almost dry cloth takes some water back.
-function dryStep(moisture, rate, humid, load, hours){
+// Dry is close to the moisture the cloth keeps in this air, also where the air is always humid. But not in a humid hour
+// of the day (humidHour): laundry does not become dry just because the night gets humid.
+function dryStep(moisture, rate, humid, load, hours, humidHour){
  var end = airMoisture(humid);
- var target = Math.min(end + DRY_MARGIN, DRY_MOISTURE);
- if (moisture <= target) {return {hours: 0, moisture: moisture};}
+ var target = end + DRY_MARGIN;
+ if (moisture <= target && !humidHour) {return {hours: 0, moisture: moisture};}
  var perHour = rate * SPIN_MOISTURE / load;
  if (!(perHour > 0)) {return {hours: Infinity, moisture: moisture};}
  var constant = Math.max(moisture - CRITICAL_MOISTURE, 0) / perHour;
  var from = Math.min(moisture, CRITICAL_MOISTURE);
  var slowdown = perHour / (CRITICAL_MOISTURE - end);
- var total = target > end ? constant + Math.log((from - end) / (target - end)) / slowdown : Infinity;
+ var total = humidHour ? Infinity : constant + Math.log((from - end) / (target - end)) / slowdown;
  return {
     hours: total,
     moisture: hours < constant ? moisture - perHour * hours : end + (from - end) * Math.exp(-slowdown * (hours - constant))
