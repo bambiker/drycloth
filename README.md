@@ -30,6 +30,13 @@ To add a language: its texts in `lang.js` (`translations` and `faqs`), its messa
 its locale in `scripts/build-lang.js`, a link in the language menu and an `hreflang` link in `index.html`, its pages in `sitemap.xml`, `SiteMap` and `llms.txt`, then
 `npm run build` and `node scripts/make-share-image.js`.
 
+## The living clothesline ##
+With the forecast, `live.js` turns the header into the answer: when the laundry is dry if it is hung now, compared with
+the evening and the morning, and a drawing of the clothes drying under the sky of the forecast. It uses the calculation
+in `calc.js`. Without the forecast (values by hand, drying indoors) the page is the plain calculator.
+The place of the last forecast (rounded to about 1 km) is kept only in the visitor's browser (`localStorage`, `place`),
+so the next visit starts with the answer. The share images are made from the still drawing in `index.html`.
+
 ## Google Analytics events ##
 Besides the automatic page views, the page sends these events (every event also has `language`: the page language, `en`, `he`, `de`...).
 No location and no weather values are sent.
@@ -37,7 +44,10 @@ No location and no weather values are sent.
 | Event | When | Parameters |
 |---|---|---|
 | `open_section` | a section is opened | `section`: `why`, `checkdry`, `rules`, `tips` |
-| `use_forecast` | the forecast button | `result`: `ok`, `no_location`, `no_weather`, `not_supported` |
+| `use_forecast` | the forecast button | `result`: `ok`, `no_location`, `no_weather`, `not_supported`, `saved_place` (a next visit) |
+| `live_when` | another hanging time on the living clothesline | `choice`: `now`, `morning`, `evening`, `other` |
+| `live_item` | an item is put on or taken off the clothesline | `item`: `1`, `2`, `jeans`, `0.5`, `on` |
+| `live_send` | "Send on WhatsApp" | |
 | `calculate` | a calculation (once, after a short pause) | `mode`: `forecast`/`manual`, `indoor`, `sun`, `fabric`, `dries` |
 | `choose_fabric` | an item is chosen | `fabric`: `jeans`, `2` (towel), `1`, `0.5`, `other` |
 | `indoor` | the "drying indoors" switch | `on` |
