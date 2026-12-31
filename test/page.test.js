@@ -380,7 +380,7 @@ test('on iPhone the install button shows how to add the site from Safari', async
   await context.close();
 });
 
-test('after the forecast the page goes to the answer, and a different item is calculated right away', async () => {
+test('after the forecast the page goes to the hanging time, and a different item is calculated right away', async () => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'he-IL',
     timezoneId: 'Asia/Jerusalem', geolocation: { latitude: 32, longitude: 35 }, permissions: ['geolocation'] });
   const page = await context.newPage();
@@ -394,15 +394,10 @@ test('after the forecast the page goes to the answer, and a different item is ca
   await page.goto(base + '/he/');
   await page.click('#find-me');
   await page.waitForFunction(() => document.getElementById('result').textContent === '9 שעות ו-40 דקות');
-  // the answer and the hanging times are on the screen
-  await page.waitForFunction(() => window.scrollY === 0);
-  for (const id of ['ans', 'livewhen']) {
-    assert.ok(await page.evaluate(i => document.getElementById(i).getBoundingClientRect().bottom <= window.innerHeight, id), id);
-  }
-  // the fields are folded, one press away
-  assert.equal(await page.isVisible('#temp'), false);
-  await page.click('#livemore');
-  assert.equal(await page.isVisible('#temp'), true);
+  // the hanging time is at the top of the screen, and the item choice and the whole result are on the screen too
+  await page.waitForFunction(() => Math.abs(document.querySelector('.field.hang').getBoundingClientRect().top - 12) < 20);
+  assert.ok(await page.evaluate(() => document.querySelector('.fabric').getBoundingClientRect().bottom <= window.innerHeight));
+  assert.ok(await page.evaluate(() => document.querySelector('.result').getBoundingClientRect().bottom <= window.innerHeight));
   assert.notEqual(await page.evaluate(() => document.activeElement.id), 'hangtime');
   // a T-shirt, without pressing "calculate"
   await page.click('label:has(input[name=fabric][value="1"])');
@@ -465,7 +460,6 @@ test('the weather fields and the sun and forecast switches change the result rig
   await page.click('label:has(#sun)');
   assert.equal(await result(), '9 hours and 40 minutes');
   // other values by hand, and back to the forecast
-  await page.click('#livemore');
   await page.fill('#temp', '15');
   assert.notEqual(await result(), '9 hours and 40 minutes');
   await page.click('label:has(#useforecast)');
@@ -484,107 +478,6 @@ test('in very humid air there is a drying time, and a note that the laundry stil
   assert.doesNotMatch(await page.textContent('#statusmsg'), /still feel a little damp/);
   assert.deepEqual(errors, []);
   await page.close();
-});
-
-// a week of forecast by the UTC hour, opened at 09:10 in Israel on 9 November 2026
-async function openLive({ url = '/he/', rain = () => 0, storage = null, locate = true } = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'he-IL', timezoneId: 'Asia/Jerusalem',
-    reducedMotion: 'reduce', geolocation: { latitude: 32.0853, longitude: 34.7818 }, permissions: ['geolocation'] });
-  const page = await context.newPage();
-  await page.clock.install({ time: new Date('2026-11-09T07:10:00Z') });
-  const errors = [], asked = [];
-  page.on('pageerror', e => errors.push(e.message));
-  await page.route(u => !u.href.startsWith(base) && !u.href.includes('open-meteo'), route => route.abort());
-  const n = 168, fill = f => Array.from({ length: n }, (_, i) => f(i));
-  await page.route(/open-meteo/, route => { asked.push(route.request().url()); return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ hourly: {
-    temperature_2m: fill(() => 25), relative_humidity_2m: fill(() => 50), precipitation: fill(rain), precipitation_probability: fill(i => rain(i) ? 80 : 0),
-    wind_speed_10m: fill(() => 10), shortwave_radiation: fill(i => (i % 24 > 4 && i % 24 < 16 ? 400 : 0)), cloud_cover: fill(() => 20) } }) }); });
-  if (storage) {await context.addInitScript(value => localStorage.setItem('place', value), storage);}
-  await page.goto(base + url);
-  if (locate) {
-    await page.click('#find-me');
-    await page.waitForFunction(() => document.body.classList.contains('live'));
-  }
-  return { context, page, errors, asked, text: id => page.evaluate(i => document.getElementById(i).textContent, id) };
-}
-
-test('with the forecast the header answers when it is dry if hung now, and compares the evening and the morning', async () => {
-  const { context, page, errors, text } = await openLive();
-  const hours = item => page.evaluate(i => forecastcalc(i, false, new Date()).hours, item);
-  const at = async item => {
-    const d = new Date(Math.round((Date.UTC(2026, 10, 9, 9, 10) + await hours(item) * 3600000) / 300000) * 300000); // Israel is UTC+2
-    return d.toISOString().slice(11, 16);
-  };
-  assert.match(await text('ans'), new RegExp('^יבש ב' + await at('jeans') + '$')); // the last item to dry
-  assert.match(await text('why'), /^עכשיו: /);
-  assert.deepEqual(await page.$$eval('#livewhen button span', s => s.map(x => x.textContent)), ['עכשיו', 'הערב', 'מחר בבוקר']);
-  assert.equal(await page.getAttribute('#livewhen0', 'aria-pressed'), 'true');
-  // without the jeans the towel is the last one
-  await page.click('#livewhat2');
-  assert.match(await text('ans'), new RegExp(await at(2)));
-  assert.equal(await page.isVisible('#liveitem2'), false);
-  // tomorrow morning is also the hanging time of the calculator
-  await page.click('#livewhen2');
-  assert.equal(await page.inputValue('#hangtime'), '2026-11-10T08:00');
-  assert.match(await text('why'), /^מחר בבוקר: /);
-  // another time
-  await page.fill('#liveat', '2026-11-10T12:00');
-  await page.dispatchEvent('#liveat', 'change');
-  assert.equal(await page.inputValue('#hangtime'), '2026-11-10T12:00');
-  assert.equal(await page.locator('#livewhen [aria-pressed=true]').count(), 0);
-  // the message has the answer, with the name of the day, and the page of this language
-  const message = new URL(await page.getAttribute('#livesend', 'href')).searchParams.get('text');
-  assert.match(message, /יבש ב יום שלישי/);
-  assert.ok(message.endsWith('https://bambiker.github.io/drycloth/he/'));
-  assert.deepEqual(errors, []);
-  await context.close();
-});
-
-test('rain before the laundry is dry is the answer, with what dries before it and a better time', async () => {
-  const { context, page, errors, text } = await openLive({ rain: i => (i === 14 ? 2 : 0) }); // 13:00 to 14:00 UTC, 15:00 to 16:00 in Israel
-  assert.match(await text('ans'), /^גשם ב.*15:00$/);
-  assert.match(await text('livenotes'), /יספיקו להתייבש לפני הגשם: חולצה קצרה, .*עדיף לתלות: הערב/);
-  assert.match(await text('livewhat2'), /יירטב/);
-  assert.equal(await page.isVisible('#liverain'), true);
-  // only the T-shirt: dry before the rain, and until when to take it down
-  for (const i of [1, 2, 3]) {await page.click('#livewhat' + i);}
-  assert.match(await text('ans'), /^יבש ב/);
-  assert.match(await text('livenotes'), /עד 15:00, לפני הגשם/);
-  assert.deepEqual(errors, []);
-  await context.close();
-});
-
-test('values by hand and drying indoors bring back the plain calculator', async () => {
-  const { context, page, errors } = await openLive();
-  await page.click('label:has(#indoor)');
-  assert.equal(await page.isVisible('#ans'), false);
-  assert.equal(await page.isVisible('#result'), true);
-  await page.click('label:has(#indoor)');
-  assert.equal(await page.isVisible('#ans'), true);
-  await page.click('#livemore');
-  await page.fill('#temp', '15');
-  assert.equal(await page.isVisible('#ans'), false);
-  assert.equal(await page.isVisible('.hero .scene'), true);
-  assert.equal(await page.locator('.hero #install').count(), 1);
-  assert.deepEqual(errors, []);
-  await context.close();
-});
-
-test('the next visit starts with the answer, from the place kept in the browser', async () => {
-  const first = await openLive();
-  assert.equal(await first.page.evaluate(() => localStorage.getItem('place')), '[32.09,34.78]');
-  await first.context.close();
-  const next = await openLive({ storage: '[32.09,34.78]', locate: false });
-  await next.page.waitForFunction(() => document.body.classList.contains('live'));
-  assert.equal(next.asked.length, 1);
-  assert.match(next.asked[0], /latitude=32.09&longitude=34.78/);
-  assert.match(await next.text('ans'), /^יבש ב/);
-  assert.deepEqual(next.errors, []);
-  await next.context.close();
-  const broken = await openLive({ storage: 'x', locate: false });
-  assert.equal(await broken.page.isVisible('#find-me'), true);
-  assert.deepEqual(broken.errors, []);
-  await broken.context.close();
 });
 
 test('choosing an item before typing the weather does not show an error', async () => {
