@@ -118,7 +118,7 @@ function buildPage(lang) {
       `          <h3>${escapeText(question)}</h3>\n          <p>${escapeText(answer)}</p>`).join('\n') + close);
 
   // files are one folder up (each language has its own manifest.webmanifest)
-  for (const file of ['drycloth.svg', 'calc.js', 'live.js']) {
+  for (const file of ['drycloth.svg', 'calc.js']) {
     html = html.replace(new RegExp(`(src|href)="${file.replace('.', '\\.')}"`, 'g'), `$1="../${file}"`);
   }
   html = html.replace(/href="icons\//g, 'href="../icons/');
