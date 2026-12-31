@@ -3,7 +3,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mon linge va-t-il sécher aujourd'hui ? Découvrez combien de temps le linge met à sécher dehors et quand le rentrer, selon la météo de chez vous : température, humidité, vent et pluie.">
+  <meta name="description" content="Calculateur gratuit avec la météo du jour chez vous : à quelle heure le linge sera sec, combien de temps il met à sécher et s'il va pleuvoir avant.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculateur du temps de séchage du linge">
   <meta property="og:title" content="Combien de temps met le linge à sécher sur un étendoir ? Calculateur">
-  <meta property="og:description" content="Mon linge va-t-il sécher aujourd'hui ? Découvrez combien de temps le linge met à sécher dehors et quand le rentrer, selon la météo de chez vous : température, humidité, vent et pluie.">
+  <meta property="og:description" content="Calculateur gratuit avec la météo du jour chez vous : à quelle heure le linge sera sec, combien de temps il met à sécher et s'il va pleuvoir avant.">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/fr/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-fr.png">
@@ -68,7 +68,7 @@
     "name": "Calculateur du temps de séchage du linge",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/fr/",
-    "description": "Mon linge va-t-il sécher aujourd'hui ? Découvrez combien de temps le linge met à sécher dehors et quand le rentrer, selon la météo de chez vous : température, humidité, vent et pluie.",
+    "description": "Calculateur gratuit avec la météo du jour chez vous : à quelle heure le linge sera sec, combien de temps il met à sécher et s'il va pleuvoir avant.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "Combien de temps met le linge à sécher sur un étendoir ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "En général quelques heures par une journée chaude avec un peu de vent, et beaucoup plus quand il fait frais et humide. Utilisez les prévisions météo pour voir quand votre linge sera sec aujourd'hui."
+          "text": "Par une journée chaude avec un peu de vent, un T-shirt sèche en 2 à 3 heures environ, une serviette en 4 à 6 et un jean en 6 à 9. Quand il fait frais et humide, cela peut prendre un jour ou plus. Utilisez les prévisions météo pour voir quand votre linge sera sec aujourd'hui."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien de temps mettent un T-shirt et un jean à sécher ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Par une journée chaude (25 °C) avec un peu de vent, un T-shirt met environ 2 à 3 heures et un jean environ 6 à 9, car les coutures et la ceinture retiennent plus d'eau. Le calculateur donne le temps selon votre météo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien de temps met le linge à sécher au soleil ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Beaucoup moins qu'à l'ombre. Sur un fil extérieur en plein soleil, un T-shirt peut sécher en une heure environ et un jean en 2 à 3 heures. Sur les fils intérieurs, le linge est à l'ombre et met plus de temps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien de temps met le linge à sécher dehors en hiver ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "À 5 °C, un T-shirt met environ 10 heures ou plus, une serviette ou un jean un à deux jours. En dessous de 0 °C, le linge gèle et sèche quand même, lentement."
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">Combien de temps met le linge à sécher sur un étendoir ?</h2>
-      <p data-i18n="answer">En général quelques heures par une journée chaude avec un peu de vent, et beaucoup plus quand il fait frais et humide. Utilisez les prévisions météo pour voir quand votre linge sera sec aujourd'hui.</p>
+      <p data-i18n="answer">Par une journée chaude avec un peu de vent, un T-shirt sèche en 2 à 3 heures environ, une serviette en 4 à 6 et un jean en 6 à 9. Quand il fait frais et humide, cela peut prendre un jour ou plus. Utilisez les prévisions météo pour voir quand votre linge sera sec aujourd'hui.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">Questions et réponses</h2></summary>
         <div class="body" data-faq-list>
+          <h3>Combien de temps mettent un T-shirt et un jean à sécher ?</h3>
+          <p>Par une journée chaude (25 °C) avec un peu de vent, un T-shirt met environ 2 à 3 heures et un jean environ 6 à 9, car les coutures et la ceinture retiennent plus d'eau. Le calculateur donne le temps selon votre météo.</p>
+          <h3>Combien de temps met le linge à sécher au soleil ?</h3>
+          <p>Beaucoup moins qu'à l'ombre. Sur un fil extérieur en plein soleil, un T-shirt peut sécher en une heure environ et un jean en 2 à 3 heures. Sur les fils intérieurs, le linge est à l'ombre et met plus de temps.</p>
+          <h3>Combien de temps met le linge à sécher dehors en hiver ?</h3>
+          <p>À 5 °C, un T-shirt met environ 10 heures ou plus, une serviette ou un jean un à deux jours. En dessous de 0 °C, le linge gèle et sèche quand même, lentement.</p>
           <h3>Quelle est l’épaisseur de mon linge ?</h3>
           <p>Les serviettes, les pulls ou les jeans font 2 mm d’épaisseur. Les T-shirts, 1 mm. Les T-shirts techniques ont une épaisseur effective de 0,5 mm. Si les vêtements sont un peu pliés une fois étendus (par exemple près des manches), leur épaisseur effective double.</p>
           <h3>Quelle température et quelle humidité indiquer pour un séchage à l’intérieur ?</h3>

@@ -3,7 +3,7 @@
 <html lang="ja" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="今日、洗濯物は乾く？物干しで洗濯物が乾くまでの時間と取り込む時刻を、お住まいの地域の天気予報（気温・湿度・風・雨）から計算します。">
+  <meta name="description" content="お住まいの地域の今日の天気予報から計算する無料ツール。洗濯物が何時に乾くか、乾くまで何時間かかるか、その前に雨が降るかがわかります。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="洗濯物の乾燥時間計算ツール">
   <meta property="og:title" content="洗濯物は外干しで何時間で乾く？乾燥時間計算ツール">
-  <meta property="og:description" content="今日、洗濯物は乾く？物干しで洗濯物が乾くまでの時間と取り込む時刻を、お住まいの地域の天気予報（気温・湿度・風・雨）から計算します。">
+  <meta property="og:description" content="お住まいの地域の今日の天気予報から計算する無料ツール。洗濯物が何時に乾くか、乾くまで何時間かかるか、その前に雨が降るかがわかります。">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/ja/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-ja.png">
@@ -68,7 +68,7 @@
     "name": "洗濯物の乾燥時間計算ツール",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/ja/",
-    "description": "今日、洗濯物は乾く？物干しで洗濯物が乾くまでの時間と取り込む時刻を、お住まいの地域の天気予報（気温・湿度・風・雨）から計算します。",
+    "description": "お住まいの地域の今日の天気予報から計算する無料ツール。洗濯物が何時に乾くか、乾くまで何時間かかるか、その前に雨が降るかがわかります。",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "洗濯物は外干しで何時間で乾く？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "暖かく少し風のある日なら数時間、寒くて湿度が高い日はずっと長くかかります。天気予報を使えば、今日いつ乾くかがわかります。"
+          "text": "暖かくて風が少しある日なら、Tシャツは約2〜3時間、タオルは4〜6時間、ジーンズは6〜9時間で乾きます。寒くて湿度が高い日は1日以上かかることもあります。天気予報を使えば、今日いつ乾くかがわかります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Tシャツやジーンズは何時間で乾く？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "暖かく（25°C）風が少しある日なら、Tシャツは約2〜3時間、ジーンズは約6〜9時間です。ジーンズは縫い目やウエスト部分に水が多く残るためです。お住まいの地域の天気での時間は計算ツールでわかります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "日なたに干すと何時間で乾く？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "日陰よりずっと早く乾きます。日当たりのよい外側の物干しなら、Tシャツは約1時間、ジーンズは2〜3時間で乾くこともあります。内側に干したものは陰になり、もっと時間がかかります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "冬の外干しは何時間で乾く？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "気温5°Cでは、Tシャツで約10時間以上、タオルやジーンズは1〜2日かかります。0°C未満では洗濯物が凍りますが、それでもゆっくり乾きます。"
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">洗濯物は外干しで何時間で乾く？</h2>
-      <p data-i18n="answer">暖かく少し風のある日なら数時間、寒くて湿度が高い日はずっと長くかかります。天気予報を使えば、今日いつ乾くかがわかります。</p>
+      <p data-i18n="answer">暖かくて風が少しある日なら、Tシャツは約2〜3時間、タオルは4〜6時間、ジーンズは6〜9時間で乾きます。寒くて湿度が高い日は1日以上かかることもあります。天気予報を使えば、今日いつ乾くかがわかります。</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">よくある質問</h2></summary>
         <div class="body" data-faq-list>
+          <h3>Tシャツやジーンズは何時間で乾く？</h3>
+          <p>暖かく（25°C）風が少しある日なら、Tシャツは約2〜3時間、ジーンズは約6〜9時間です。ジーンズは縫い目やウエスト部分に水が多く残るためです。お住まいの地域の天気での時間は計算ツールでわかります。</p>
+          <h3>日なたに干すと何時間で乾く？</h3>
+          <p>日陰よりずっと早く乾きます。日当たりのよい外側の物干しなら、Tシャツは約1時間、ジーンズは2〜3時間で乾くこともあります。内側に干したものは陰になり、もっと時間がかかります。</p>
+          <h3>冬の外干しは何時間で乾く？</h3>
+          <p>気温5°Cでは、Tシャツで約10時間以上、タオルやジーンズは1〜2日かかります。0°C未満では洗濯物が凍りますが、それでもゆっくり乾きます。</p>
           <h3>洗濯物の厚さはどれくらい？</h3>
           <p>タオル、冬物のシャツ、ジーンズの厚さは2 mm、Tシャツは1 mm、速乾シャツの実効的な厚さは0.5 mmです。干したときに服が少し折り重なっている（袖の近くなど）と、実効的な厚さは2倍になります。</p>
           <h3>部屋干しのときは、どの気温と湿度を入れればいい？</h3>

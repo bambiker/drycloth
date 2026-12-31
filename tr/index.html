@@ -3,7 +3,7 @@
 <html lang="tr" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Çamaşırım bugün kurur mu? Çamaşırın ipte ne kadar sürede kuruyacağını ve ne zaman toplayacağınızı, bölgenizin hava tahminine göre öğrenin: sıcaklık, nem, rüzgar ve yağmur.">
+  <meta name="description" content="Bölgenizin bugünkü hava tahminiyle ücretsiz hesaplayıcı: çamaşır saat kaçta kurur, ne kadar sürer ve öncesinde yağmur yağar mı?">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Çamaşır kuruma süresi hesaplayıcı">
   <meta property="og:title" content="Çamaşır ipte kaç saatte kurur? Kuruma süresi hesaplayıcı">
-  <meta property="og:description" content="Çamaşırım bugün kurur mu? Çamaşırın ipte ne kadar sürede kuruyacağını ve ne zaman toplayacağınızı, bölgenizin hava tahminine göre öğrenin: sıcaklık, nem, rüzgar ve yağmur.">
+  <meta property="og:description" content="Bölgenizin bugünkü hava tahminiyle ücretsiz hesaplayıcı: çamaşır saat kaçta kurur, ne kadar sürer ve öncesinde yağmur yağar mı?">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/tr/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-tr.png">
@@ -68,7 +68,7 @@
     "name": "Çamaşır kuruma süresi hesaplayıcı",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/tr/",
-    "description": "Çamaşırım bugün kurur mu? Çamaşırın ipte ne kadar sürede kuruyacağını ve ne zaman toplayacağınızı, bölgenizin hava tahminine göre öğrenin: sıcaklık, nem, rüzgar ve yağmur.",
+    "description": "Bölgenizin bugünkü hava tahminiyle ücretsiz hesaplayıcı: çamaşır saat kaçta kurur, ne kadar sürer ve öncesinde yağmur yağar mı?",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "Çamaşır ipte kaç saatte kurur?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sıcak ve hafif rüzgarlı bir günde genellikle birkaç saatte, serin ve nemli havada çok daha uzun sürede. Çamaşırınızın bugün ne zaman kuruyacağını görmek için hava tahminini kullanın."
+          "text": "Ilık ve hafif rüzgarlı bir günde tişört yaklaşık 2–3 saatte, havlu 4–6, kot pantolon 6–9 saatte kurur. Hava serin ve nemliyse bir gün veya daha uzun sürebilir. Çamaşırınızın bugün ne zaman kuruyacağını görmek için hava tahminini kullanın."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Tişört ve kot pantolon kaç saatte kurur?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ilık (25°C) ve hafif rüzgarlı bir günde tişört yaklaşık 2–3 saatte, kot pantolon ise yaklaşık 6–9 saatte kurur, çünkü dikişler ve bel kısmı daha çok su tutar. Hesaplayıcı, bulunduğunuz yerin havasına göre süreyi verir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Çamaşır güneşte kaç saatte kurur?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gölgeye göre çok daha çabuk. Bol güneş alan dış ipte tişört yaklaşık bir saatte, kot pantolon 2–3 saatte kuruyabilir. İçteki iplerde çamaşır gölgede kalır ve daha geç kurur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Çamaşır kışın dışarıda kaç saatte kurur?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "5°C'de tişört yaklaşık 10 saatte veya daha uzun sürede, havlu ya da kot pantolon bir iki günde kurur. 0°C'nin altında çamaşır donar ama yine de yavaşça kurur."
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">Çamaşır ipte kaç saatte kurur?</h2>
-      <p data-i18n="answer">Sıcak ve hafif rüzgarlı bir günde genellikle birkaç saatte, serin ve nemli havada çok daha uzun sürede. Çamaşırınızın bugün ne zaman kuruyacağını görmek için hava tahminini kullanın.</p>
+      <p data-i18n="answer">Ilık ve hafif rüzgarlı bir günde tişört yaklaşık 2–3 saatte, havlu 4–6, kot pantolon 6–9 saatte kurur. Hava serin ve nemliyse bir gün veya daha uzun sürebilir. Çamaşırınızın bugün ne zaman kuruyacağını görmek için hava tahminini kullanın.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">Sorular ve cevaplar</h2></summary>
         <div class="body" data-faq-list>
+          <h3>Tişört ve kot pantolon kaç saatte kurur?</h3>
+          <p>Ilık (25°C) ve hafif rüzgarlı bir günde tişört yaklaşık 2–3 saatte, kot pantolon ise yaklaşık 6–9 saatte kurur, çünkü dikişler ve bel kısmı daha çok su tutar. Hesaplayıcı, bulunduğunuz yerin havasına göre süreyi verir.</p>
+          <h3>Çamaşır güneşte kaç saatte kurur?</h3>
+          <p>Gölgeye göre çok daha çabuk. Bol güneş alan dış ipte tişört yaklaşık bir saatte, kot pantolon 2–3 saatte kuruyabilir. İçteki iplerde çamaşır gölgede kalır ve daha geç kurur.</p>
+          <h3>Çamaşır kışın dışarıda kaç saatte kurur?</h3>
+          <p>5°C'de tişört yaklaşık 10 saatte veya daha uzun sürede, havlu ya da kot pantolon bir iki günde kurur. 0°C'nin altında çamaşır donar ama yine de yavaşça kurur.</p>
           <h3>Çamaşırımın kalınlığı ne kadar?</h3>
           <p>Havlu, kazak ve kot pantolon 2 mm kalınlığındadır. Tişörtler 1 mm. Spor tişörtlerin etkin kalınlığı 0,5 mm’dir. Kıyafetler asıldığında biraz katlanmışsa (örneğin kolların yanında), etkin kalınlıkları iki katına çıkar.</p>
           <h3>Evde kurutuyorsam hangi sıcaklığı ve nemi girmeliyim?</h3>

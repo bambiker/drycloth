@@ -3,7 +3,7 @@
 <html lang="tl" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Matutuyo ba ang labada ko ngayon? Alamin kung gaano katagal matuyo ang sinampay at kung kailan ito dapat hanguin, ayon sa taya ng panahon sa inyong lugar: temperatura, halumigmig, hangin at ulan.">
+  <meta name="description" content="Libreng calculator gamit ang taya ng panahon ngayong araw sa inyong lugar: anong oras matutuyo ang labada, gaano katagal, at kung uulan ba bago iyon.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculator ng oras ng pagpapatuyo ng sinampay">
   <meta property="og:title" content="Gaano katagal matuyo ang sinampay? Calculator">
-  <meta property="og:description" content="Matutuyo ba ang labada ko ngayon? Alamin kung gaano katagal matuyo ang sinampay at kung kailan ito dapat hanguin, ayon sa taya ng panahon sa inyong lugar: temperatura, halumigmig, hangin at ulan.">
+  <meta property="og:description" content="Libreng calculator gamit ang taya ng panahon ngayong araw sa inyong lugar: anong oras matutuyo ang labada, gaano katagal, at kung uulan ba bago iyon.">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/tl/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-tl.png">
@@ -68,7 +68,7 @@
     "name": "Calculator ng oras ng pagpapatuyo ng sinampay",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/tl/",
-    "description": "Matutuyo ba ang labada ko ngayon? Alamin kung gaano katagal matuyo ang sinampay at kung kailan ito dapat hanguin, ayon sa taya ng panahon sa inyong lugar: temperatura, halumigmig, hangin at ulan.",
+    "description": "Libreng calculator gamit ang taya ng panahon ngayong araw sa inyong lugar: anong oras matutuyo ang labada, gaano katagal, at kung uulan ba bago iyon.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "Gaano katagal matuyo ang sinampay?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Kadalasan ilang oras lang sa mainit at medyo mahangin na araw, at mas matagal kapag malamig at maalinsangan. Gamitin ang taya ng panahon para makita kung kailan matutuyo ang labada mo ngayon."
+          "text": "Sa mainit na araw na may mahinang hangin, natutuyo ang T-shirt sa mga 2–3 oras, ang tuwalya sa 4–6 at ang maong sa 6–9. Kapag malamig at mahalumigmig, puwede itong umabot ng isang araw o higit pa. Gamitin ang taya ng panahon para makita kung kailan matutuyo ang labada mo ngayon."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gaano katagal matuyo ang T-shirt at maong?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sa mainit na araw (25°C) na may mahinang hangin, mga 2–3 oras ang T-shirt at mga 6–9 oras ang maong, dahil mas maraming tubig ang naiiwan sa mga tahi at baywang. Ibinibigay ng calculator ang oras ayon sa panahon sa inyong lugar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gaano katagal matuyo ang labada sa araw?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mas mabilis kaysa sa lilim. Sa panlabas na sampayan na tirik ang araw, puwedeng matuyo ang T-shirt sa mga isang oras at ang maong sa 2–3 oras. Nasa lilim ang mga damit sa panloob na sampayan kaya mas matagal ang mga ito."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gaano katagal matuyo ang labada sa labas kapag malamig?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sa 5°C, mga 10 oras o higit pa ang T-shirt, at isa hanggang dalawang araw ang tuwalya o maong. Kapag mababa sa 0°C, nagyeyelo ang labada pero natutuyo pa rin nang dahan-dahan."
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">Gaano katagal matuyo ang sinampay?</h2>
-      <p data-i18n="answer">Kadalasan ilang oras lang sa mainit at medyo mahangin na araw, at mas matagal kapag malamig at maalinsangan. Gamitin ang taya ng panahon para makita kung kailan matutuyo ang labada mo ngayon.</p>
+      <p data-i18n="answer">Sa mainit na araw na may mahinang hangin, natutuyo ang T-shirt sa mga 2–3 oras, ang tuwalya sa 4–6 at ang maong sa 6–9. Kapag malamig at mahalumigmig, puwede itong umabot ng isang araw o higit pa. Gamitin ang taya ng panahon para makita kung kailan matutuyo ang labada mo ngayon.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">Mga tanong at sagot</h2></summary>
         <div class="body" data-faq-list>
+          <h3>Gaano katagal matuyo ang T-shirt at maong?</h3>
+          <p>Sa mainit na araw (25°C) na may mahinang hangin, mga 2–3 oras ang T-shirt at mga 6–9 oras ang maong, dahil mas maraming tubig ang naiiwan sa mga tahi at baywang. Ibinibigay ng calculator ang oras ayon sa panahon sa inyong lugar.</p>
+          <h3>Gaano katagal matuyo ang labada sa araw?</h3>
+          <p>Mas mabilis kaysa sa lilim. Sa panlabas na sampayan na tirik ang araw, puwedeng matuyo ang T-shirt sa mga isang oras at ang maong sa 2–3 oras. Nasa lilim ang mga damit sa panloob na sampayan kaya mas matagal ang mga ito.</p>
+          <h3>Gaano katagal matuyo ang labada sa labas kapag malamig?</h3>
+          <p>Sa 5°C, mga 10 oras o higit pa ang T-shirt, at isa hanggang dalawang araw ang tuwalya o maong. Kapag mababa sa 0°C, nagyeyelo ang labada pero natutuyo pa rin nang dahan-dahan.</p>
           <h3>Gaano kakapal ang labada ko?</h3>
           <p>Ang tuwalya, makapal na sweater o maong ay 2 mm ang kapal. Ang T-shirt ay 1 mm. Ang dri-fit na damit ay may epektibong kapal na 0.5 mm. Kung bahagyang nakatupi ang damit kapag isinampay (halimbawa malapit sa manggas), dumodoble ang epektibong kapal nito.</p>
           <h3>Anong temperatura at halumigmig ang ilalagay kung sa loob ng bahay ako nagsasampay?</h3>

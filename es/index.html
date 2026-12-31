@@ -3,7 +3,7 @@
 <html lang="es" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="¿Se secará hoy mi ropa? Descubre cuánto tarda la ropa en secarse en el tendedero y cuándo recogerla, según el pronóstico del tiempo de tu zona: temperatura, humedad, viento y lluvia.">
+  <meta name="description" content="Calculadora gratis con el pronóstico del tiempo de hoy en tu zona: a qué hora estará seca la ropa, cuánto tarda en secarse y si lloverá antes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="¿Ropa seca?">
 
   <base target="_top">
-  <title>¿Cuánto tarda en secarse la ropa tendida? Calculadora</title>
+  <title>¿Cuánto tarda en secarse la ropa? Calculadora según el clima</title>
   <!-- the other languages (he/, de/, it/, es/) are made from this page by scripts/build-lang.js -->
   <link rel="canonical" href="https://bambiker.github.io/drycloth/es/">
   <link rel="alternate" hreflang="en" href="https://bambiker.github.io/drycloth/">
@@ -49,8 +49,8 @@
   <!-- preview when the link is shared (WhatsApp, Facebook, X...) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculadora del tiempo de secado de la ropa">
-  <meta property="og:title" content="¿Cuánto tarda en secarse la ropa tendida? Calculadora">
-  <meta property="og:description" content="¿Se secará hoy mi ropa? Descubre cuánto tarda la ropa en secarse en el tendedero y cuándo recogerla, según el pronóstico del tiempo de tu zona: temperatura, humedad, viento y lluvia.">
+  <meta property="og:title" content="¿Cuánto tarda en secarse la ropa? Calculadora según el clima">
+  <meta property="og:description" content="Calculadora gratis con el pronóstico del tiempo de hoy en tu zona: a qué hora estará seca la ropa, cuánto tarda en secarse y si lloverá antes.">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/es/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-es.png">
@@ -68,7 +68,7 @@
     "name": "Calculadora del tiempo de secado de la ropa",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/es/",
-    "description": "¿Se secará hoy mi ropa? Descubre cuánto tarda la ropa en secarse en el tendedero y cuándo recogerla, según el pronóstico del tiempo de tu zona: temperatura, humedad, viento y lluvia.",
+    "description": "Calculadora gratis con el pronóstico del tiempo de hoy en tu zona: a qué hora estará seca la ropa, cuánto tarda en secarse y si lloverá antes.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "¿Cuánto tarda en secarse la ropa tendida?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Normalmente unas horas en un día cálido y con algo de viento, y mucho más cuando hace frío y hay humedad. Usa el pronóstico del tiempo para ver cuándo estará seca tu ropa hoy."
+          "text": "En un día cálido con algo de viento, una camiseta se seca en unas 2–3 horas, una toalla en 4–6 y unos vaqueros (jeans) en 6–9. Con frío y humedad puede tardar un día o más. Usa el pronóstico del tiempo para ver cuándo estará seca tu ropa hoy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto tarda en secarse un pantalón de mezclilla (vaqueros, jeans) o una camiseta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En un día cálido (25 °C) con algo de viento, una camiseta tarda unas 2–3 horas y un pantalón de mezclilla unas 6–9, porque las costuras y la cintura retienen más agua. La calculadora da el tiempo según el clima de tu zona."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto tarda en secarse la ropa al sol?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mucho menos que a la sombra. En una cuerda exterior a pleno sol, una camiseta puede secarse en una hora aproximadamente y unos vaqueros en 2–3 horas. En las cuerdas interiores la ropa queda a la sombra y tarda más."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto tarda en secarse la ropa fuera en invierno?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 5 °C, una camiseta tarda unas 10 horas o más, y una toalla o unos vaqueros, uno o dos días. Bajo 0 °C la ropa se congela y aun así se seca, despacio."
         }
       },
       {
@@ -786,7 +810,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <fieldset class="fabric">
         <legend data-i18n="fabric">¿Qué tiendes? Elige la prenda más gruesa:</legend>
         <div class="fabric-options">
-          <label><input type="radio" name="fabric" value="jeans"><span data-i18n="fabricjeans">Vaqueros o jersey</span><small data-i18n="mm2seams">2 mm + costuras</small></label>
+          <label><input type="radio" name="fabric" value="jeans"><span data-i18n="fabricjeans">Vaqueros (jeans) o jersey</span><small data-i18n="mm2seams">2 mm + costuras</small></label>
           <label><input type="radio" name="fabric" value="2" checked><span data-i18n="fabric2">Toalla</span><small data-i18n="mm2">2 mm</small></label>
           <label><input type="radio" name="fabric" value="1"><span data-i18n="fabric1">Camiseta</span><small data-i18n="mm1">1 mm</small></label>
           <label><input type="radio" name="fabric" value="0.5"><span data-i18n="fabric05">Camiseta técnica</span><small data-i18n="mm05">0,5 mm</small></label>
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">¿Cuánto tarda en secarse la ropa tendida?</h2>
-      <p data-i18n="answer">Normalmente unas horas en un día cálido y con algo de viento, y mucho más cuando hace frío y hay humedad. Usa el pronóstico del tiempo para ver cuándo estará seca tu ropa hoy.</p>
+      <p data-i18n="answer">En un día cálido con algo de viento, una camiseta se seca en unas 2–3 horas, una toalla en 4–6 y unos vaqueros (jeans) en 6–9. Con frío y humedad puede tardar un día o más. Usa el pronóstico del tiempo para ver cuándo estará seca tu ropa hoy.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">Preguntas y respuestas</h2></summary>
         <div class="body" data-faq-list>
+          <h3>¿Cuánto tarda en secarse un pantalón de mezclilla (vaqueros, jeans) o una camiseta?</h3>
+          <p>En un día cálido (25 °C) con algo de viento, una camiseta tarda unas 2–3 horas y un pantalón de mezclilla unas 6–9, porque las costuras y la cintura retienen más agua. La calculadora da el tiempo según el clima de tu zona.</p>
+          <h3>¿Cuánto tarda en secarse la ropa al sol?</h3>
+          <p>Mucho menos que a la sombra. En una cuerda exterior a pleno sol, una camiseta puede secarse en una hora aproximadamente y unos vaqueros en 2–3 horas. En las cuerdas interiores la ropa queda a la sombra y tarda más.</p>
+          <h3>¿Cuánto tarda en secarse la ropa fuera en invierno?</h3>
+          <p>A 5 °C, una camiseta tarda unas 10 horas o más, y una toalla o unos vaqueros, uno o dos días. Bajo 0 °C la ropa se congela y aun así se seca, despacio.</p>
           <h3>¿Qué grosor tiene mi ropa?</h3>
           <p>Las toallas, los jerséis o los vaqueros tienen 2 mm de grosor. Las camisetas, 1 mm. Las camisetas técnicas tienen un grosor efectivo de 0,5 mm. Si las prendas quedan un poco dobladas al tenderlas (por ejemplo cerca de las mangas), su grosor efectivo se duplica.</p>
           <h3>¿Qué temperatura y humedad pongo si seco la ropa en casa?</h3>
