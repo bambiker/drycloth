@@ -3,7 +3,7 @@
 <html lang="vi" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hôm nay phơi đồ có khô không? Xem quần áo phơi trên dây mất bao lâu để khô và khi nào nên rút đồ vào, dựa trên dự báo thời tiết tại nơi bạn ở: nhiệt độ, độ ẩm, gió và mưa.">
+  <meta name="description" content="Công cụ tính miễn phí theo dự báo thời tiết hôm nay tại nơi bạn ở: mấy giờ đồ khô, phơi mất bao lâu và trước đó trời có mưa không?">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Công cụ tính thời gian phơi đồ">
   <meta property="og:title" content="Phơi quần áo bao lâu thì khô? Công cụ tính thời gian phơi đồ">
-  <meta property="og:description" content="Hôm nay phơi đồ có khô không? Xem quần áo phơi trên dây mất bao lâu để khô và khi nào nên rút đồ vào, dựa trên dự báo thời tiết tại nơi bạn ở: nhiệt độ, độ ẩm, gió và mưa.">
+  <meta property="og:description" content="Công cụ tính miễn phí theo dự báo thời tiết hôm nay tại nơi bạn ở: mấy giờ đồ khô, phơi mất bao lâu và trước đó trời có mưa không?">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/vi/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-vi.png">
@@ -68,7 +68,7 @@
     "name": "Công cụ tính thời gian phơi đồ",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/vi/",
-    "description": "Hôm nay phơi đồ có khô không? Xem quần áo phơi trên dây mất bao lâu để khô và khi nào nên rút đồ vào, dựa trên dự báo thời tiết tại nơi bạn ở: nhiệt độ, độ ẩm, gió và mưa.",
+    "description": "Công cụ tính miễn phí theo dự báo thời tiết hôm nay tại nơi bạn ở: mấy giờ đồ khô, phơi mất bao lâu và trước đó trời có mưa không?",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "Phơi quần áo trên dây bao lâu thì khô?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Thường chỉ vài tiếng vào ngày nắng ấm, có gió, và lâu hơn nhiều khi trời mát và ẩm. Nhấn nút dự báo để xem hôm nay khi nào đồ của bạn khô."
+          "text": "Vào ngày ấm, gió nhẹ, áo thun khô sau khoảng 2–3 tiếng, khăn tắm 4–6 tiếng và quần jean 6–9 tiếng. Khi trời lạnh và ẩm, có thể mất một ngày hoặc lâu hơn. Nhấn nút dự báo để xem hôm nay khi nào đồ của bạn khô."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Áo thun và quần jean phơi bao lâu thì khô?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Vào ngày ấm (25°C), gió nhẹ, áo thun cần khoảng 2–3 tiếng, còn quần jean khoảng 6–9 tiếng vì đường may và cạp quần giữ nhiều nước hơn. Công cụ sẽ tính thời gian theo thời tiết nơi bạn ở."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Phơi quần áo dưới nắng bao lâu thì khô?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nhanh hơn nhiều so với phơi trong bóng râm. Trên dây ngoài cùng dưới nắng to, áo thun có thể khô sau khoảng một tiếng và quần jean sau 2–3 tiếng. Đồ ở các dây bên trong bị che nắng nên lâu khô hơn."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mùa đông phơi quần áo ngoài trời bao lâu thì khô?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ở 5°C, áo thun cần khoảng 10 tiếng hoặc hơn, khăn tắm hay quần jean cần một đến hai ngày. Dưới 0°C, quần áo bị đóng băng nhưng vẫn khô dần."
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">Phơi quần áo trên dây bao lâu thì khô?</h2>
-      <p data-i18n="answer">Thường chỉ vài tiếng vào ngày nắng ấm, có gió, và lâu hơn nhiều khi trời mát và ẩm. Nhấn nút dự báo để xem hôm nay khi nào đồ của bạn khô.</p>
+      <p data-i18n="answer">Vào ngày ấm, gió nhẹ, áo thun khô sau khoảng 2–3 tiếng, khăn tắm 4–6 tiếng và quần jean 6–9 tiếng. Khi trời lạnh và ẩm, có thể mất một ngày hoặc lâu hơn. Nhấn nút dự báo để xem hôm nay khi nào đồ của bạn khô.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">Hỏi đáp</h2></summary>
         <div class="body" data-faq-list>
+          <h3>Áo thun và quần jean phơi bao lâu thì khô?</h3>
+          <p>Vào ngày ấm (25°C), gió nhẹ, áo thun cần khoảng 2–3 tiếng, còn quần jean khoảng 6–9 tiếng vì đường may và cạp quần giữ nhiều nước hơn. Công cụ sẽ tính thời gian theo thời tiết nơi bạn ở.</p>
+          <h3>Phơi quần áo dưới nắng bao lâu thì khô?</h3>
+          <p>Nhanh hơn nhiều so với phơi trong bóng râm. Trên dây ngoài cùng dưới nắng to, áo thun có thể khô sau khoảng một tiếng và quần jean sau 2–3 tiếng. Đồ ở các dây bên trong bị che nắng nên lâu khô hơn.</p>
+          <h3>Mùa đông phơi quần áo ngoài trời bao lâu thì khô?</h3>
+          <p>Ở 5°C, áo thun cần khoảng 10 tiếng hoặc hơn, khăn tắm hay quần jean cần một đến hai ngày. Dưới 0°C, quần áo bị đóng băng nhưng vẫn khô dần.</p>
           <h3>Quần áo của tôi dày bao nhiêu?</h3>
           <p>Khăn tắm, áo mùa đông hoặc quần jean dày khoảng 2 mm. Áo thun dày khoảng 1 mm. Áo thể thao thấm hút mồ hôi có độ dày hiệu dụng 0,5 mm. Nếu quần áo bị gấp nếp khi phơi (ví dụ ở gần tay áo), độ dày hiệu dụng sẽ tăng gấp đôi.</p>
           <h3>Phơi đồ trong nhà thì nên nhập nhiệt độ và độ ẩm bao nhiêu?</h3>

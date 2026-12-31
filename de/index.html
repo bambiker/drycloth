@@ -3,7 +3,7 @@
 <html lang="de" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wird meine Wäsche heute trocken? Wie lange die Wäsche auf der Leine zum Trocknen braucht und wann Sie sie abnehmen können, nach der Wettervorhersage für Ihren Ort: Temperatur, Luftfeuchtigkeit, Wind und Regen.">
+  <meta name="description" content="Kostenloser Rechner mit der heutigen Wettervorhersage für Ihren Ort: Um wie viel Uhr ist die Wäsche trocken, wie lange dauert es, und regnet es vorher?">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rechner für die Trocknungszeit der Wäsche">
   <meta property="og:title" content="Wie lange braucht Wäsche zum Trocknen auf der Leine? Rechner">
-  <meta property="og:description" content="Wird meine Wäsche heute trocken? Wie lange die Wäsche auf der Leine zum Trocknen braucht und wann Sie sie abnehmen können, nach der Wettervorhersage für Ihren Ort: Temperatur, Luftfeuchtigkeit, Wind und Regen.">
+  <meta property="og:description" content="Kostenloser Rechner mit der heutigen Wettervorhersage für Ihren Ort: Um wie viel Uhr ist die Wäsche trocken, wie lange dauert es, und regnet es vorher?">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/de/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-de.png">
@@ -68,7 +68,7 @@
     "name": "Rechner für die Trocknungszeit der Wäsche",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/de/",
-    "description": "Wird meine Wäsche heute trocken? Wie lange die Wäsche auf der Leine zum Trocknen braucht und wann Sie sie abnehmen können, nach der Wettervorhersage für Ihren Ort: Temperatur, Luftfeuchtigkeit, Wind und Regen.",
+    "description": "Kostenloser Rechner mit der heutigen Wettervorhersage für Ihren Ort: Um wie viel Uhr ist die Wäsche trocken, wie lange dauert es, und regnet es vorher?",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "Wie lange braucht Wäsche auf der Leine zum Trocknen?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Meist ein paar Stunden an einem warmen Tag mit etwas Wind, und viel länger, wenn es kühl und feucht ist. Übernehmen Sie die Wettervorhersage, um zu sehen, wann Ihre Wäsche heute trocken ist."
+          "text": "An einem warmen Tag mit leichtem Wind trocknet ein T-Shirt in etwa 2–3 Stunden, ein Handtuch in 4–6 und eine Jeans in 6–9. Wenn es kühl und feucht ist, kann es einen Tag oder länger dauern. Übernehmen Sie die Wettervorhersage, um zu sehen, wann Ihre Wäsche heute trocken ist."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie lange brauchen T-Shirt, Pullover und Jeans zum Trocknen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An einem warmen Tag (25 °C) mit leichtem Wind braucht ein T-Shirt etwa 2–3 Stunden, eine Jeans oder ein dicker Pullover etwa 6–9, weil Nähte und Bund mehr Wasser enthalten. Der Rechner nennt die Zeit für Ihr Wetter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie lange braucht Wäsche in der Sonne zum Trocknen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Viel kürzer als im Schatten. Auf einer äußeren Leine in der vollen Sonne kann ein T-Shirt in etwa einer Stunde trocken sein, eine Jeans in 2–3 Stunden. Auf den inneren Leinen hängt die Wäsche im Schatten und braucht länger."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie lange trocknet Wäsche im Winter draußen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bei 5 °C braucht ein T-Shirt etwa 10 Stunden oder mehr, ein Handtuch oder eine Jeans ein bis zwei Tage. Unter 0 °C gefriert die Wäsche und trocknet trotzdem, nur langsam."
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">Wie lange braucht Wäsche auf der Leine zum Trocknen?</h2>
-      <p data-i18n="answer">Meist ein paar Stunden an einem warmen Tag mit etwas Wind, und viel länger, wenn es kühl und feucht ist. Übernehmen Sie die Wettervorhersage, um zu sehen, wann Ihre Wäsche heute trocken ist.</p>
+      <p data-i18n="answer">An einem warmen Tag mit leichtem Wind trocknet ein T-Shirt in etwa 2–3 Stunden, ein Handtuch in 4–6 und eine Jeans in 6–9. Wenn es kühl und feucht ist, kann es einen Tag oder länger dauern. Übernehmen Sie die Wettervorhersage, um zu sehen, wann Ihre Wäsche heute trocken ist.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">Fragen und Antworten</h2></summary>
         <div class="body" data-faq-list>
+          <h3>Wie lange brauchen T-Shirt, Pullover und Jeans zum Trocknen?</h3>
+          <p>An einem warmen Tag (25 °C) mit leichtem Wind braucht ein T-Shirt etwa 2–3 Stunden, eine Jeans oder ein dicker Pullover etwa 6–9, weil Nähte und Bund mehr Wasser enthalten. Der Rechner nennt die Zeit für Ihr Wetter.</p>
+          <h3>Wie lange braucht Wäsche in der Sonne zum Trocknen?</h3>
+          <p>Viel kürzer als im Schatten. Auf einer äußeren Leine in der vollen Sonne kann ein T-Shirt in etwa einer Stunde trocken sein, eine Jeans in 2–3 Stunden. Auf den inneren Leinen hängt die Wäsche im Schatten und braucht länger.</p>
+          <h3>Wie lange trocknet Wäsche im Winter draußen?</h3>
+          <p>Bei 5 °C braucht ein T-Shirt etwa 10 Stunden oder mehr, ein Handtuch oder eine Jeans ein bis zwei Tage. Unter 0 °C gefriert die Wäsche und trocknet trotzdem, nur langsam.</p>
           <h3>Wie dick ist meine Wäsche?</h3>
           <p>Handtücher, Winterpullover oder Jeans sind 2 mm dick. T-Shirts sind 1 mm dick. Funktionsshirts haben eine effektive Dicke von 0,5 mm. Wenn die Kleidung beim Aufhängen leicht gefaltet ist (zum Beispiel an den Ärmeln), verdoppelt sich ihre effektive Dicke.</p>
           <h3>Welche Temperatur und Luftfeuchtigkeit gebe ich beim Trocknen in der Wohnung ein?</h3>

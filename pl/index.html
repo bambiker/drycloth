@@ -3,7 +3,7 @@
 <html lang="pl" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Czy pranie dziś wyschnie? Sprawdź, ile czasu pranie schnie na sznurku i kiedy je zdjąć, według prognozy pogody dla Twojej okolicy: temperatura, wilgotność, wiatr i deszcz.">
+  <meta name="description" content="Darmowy kalkulator z dzisiejszą prognozą pogody dla Twojej okolicy: o której pranie będzie suche, ile będzie schło i czy wcześniej spadnie deszcz.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kalkulator czasu schnięcia prania">
   <meta property="og:title" content="Ile schnie pranie na sznurku? Kalkulator czasu schnięcia">
-  <meta property="og:description" content="Czy pranie dziś wyschnie? Sprawdź, ile czasu pranie schnie na sznurku i kiedy je zdjąć, według prognozy pogody dla Twojej okolicy: temperatura, wilgotność, wiatr i deszcz.">
+  <meta property="og:description" content="Darmowy kalkulator z dzisiejszą prognozą pogody dla Twojej okolicy: o której pranie będzie suche, ile będzie schło i czy wcześniej spadnie deszcz.">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/pl/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-pl.png">
@@ -68,7 +68,7 @@
     "name": "Kalkulator czasu schnięcia prania",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/pl/",
-    "description": "Czy pranie dziś wyschnie? Sprawdź, ile czasu pranie schnie na sznurku i kiedy je zdjąć, według prognozy pogody dla Twojej okolicy: temperatura, wilgotność, wiatr i deszcz.",
+    "description": "Darmowy kalkulator z dzisiejszą prognozą pogody dla Twojej okolicy: o której pranie będzie suche, ile będzie schło i czy wcześniej spadnie deszcz.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "Ile schnie pranie na sznurku?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Zwykle kilka godzin w ciepły dzień z lekkim wiatrem i znacznie dłużej, gdy jest chłodno i wilgotno. Użyj prognozy pogody, aby zobaczyć, kiedy Twoje pranie dziś wyschnie."
+          "text": "W ciepły dzień z lekkim wiatrem T-shirt schnie około 2–3 godzin, ręcznik 4–6, a dżinsy 6–9. Gdy jest chłodno i wilgotno, może to potrwać dobę lub dłużej. Użyj prognozy pogody, aby zobaczyć, kiedy Twoje pranie dziś wyschnie."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ile schnie T-shirt, a ile dżinsy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "W ciepły dzień (25°C) z lekkim wiatrem T-shirt schnie około 2–3 godzin, a dżinsy około 6–9, bo szwy i pasek zatrzymują więcej wody. Kalkulator podaje czas dla Twojej pogody."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ile schnie pranie na słońcu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Znacznie krócej niż w cieniu. Na zewnętrznym sznurku w pełnym słońcu T-shirt może wyschnąć w około godzinę, a dżinsy w 2–3 godziny. Na wewnętrznych sznurkach pranie jest w cieniu i schnie dłużej."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ile schnie pranie na dworze zimą?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "W temperaturze 5°C T-shirt schnie około 10 godzin lub dłużej, a ręcznik lub dżinsy dzień albo dwa. Poniżej 0°C pranie zamarza, ale i tak schnie, tylko powoli."
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">Ile schnie pranie na sznurku?</h2>
-      <p data-i18n="answer">Zwykle kilka godzin w ciepły dzień z lekkim wiatrem i znacznie dłużej, gdy jest chłodno i wilgotno. Użyj prognozy pogody, aby zobaczyć, kiedy Twoje pranie dziś wyschnie.</p>
+      <p data-i18n="answer">W ciepły dzień z lekkim wiatrem T-shirt schnie około 2–3 godzin, ręcznik 4–6, a dżinsy 6–9. Gdy jest chłodno i wilgotno, może to potrwać dobę lub dłużej. Użyj prognozy pogody, aby zobaczyć, kiedy Twoje pranie dziś wyschnie.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">Pytania i odpowiedzi</h2></summary>
         <div class="body" data-faq-list>
+          <h3>Ile schnie T-shirt, a ile dżinsy?</h3>
+          <p>W ciepły dzień (25°C) z lekkim wiatrem T-shirt schnie około 2–3 godzin, a dżinsy około 6–9, bo szwy i pasek zatrzymują więcej wody. Kalkulator podaje czas dla Twojej pogody.</p>
+          <h3>Ile schnie pranie na słońcu?</h3>
+          <p>Znacznie krócej niż w cieniu. Na zewnętrznym sznurku w pełnym słońcu T-shirt może wyschnąć w około godzinę, a dżinsy w 2–3 godziny. Na wewnętrznych sznurkach pranie jest w cieniu i schnie dłużej.</p>
+          <h3>Ile schnie pranie na dworze zimą?</h3>
+          <p>W temperaturze 5°C T-shirt schnie około 10 godzin lub dłużej, a ręcznik lub dżinsy dzień albo dwa. Poniżej 0°C pranie zamarza, ale i tak schnie, tylko powoli.</p>
           <h3>Jaka jest grubość mojego prania?</h3>
           <p>Ręczniki, swetry lub dżinsy mają 2 mm grubości. T-shirty 1 mm. Koszulki termoaktywne mają efektywną grubość 0,5 mm. Jeśli ubrania są lekko złożone po powieszeniu (na przykład przy rękawach), ich efektywna grubość się podwaja.</p>
           <h3>Jaką temperaturę i wilgotność wpisać przy suszeniu w domu?</h3>

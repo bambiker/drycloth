@@ -3,7 +3,7 @@
 <html lang="ko" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="오늘 빨래가 마를까? 내 위치의 일기예보(기온, 습도, 바람, 비)로 빨랫줄에 넌 빨래가 마르는 데 얼마나 걸리는지, 언제 걷으면 되는지 알아보세요.">
+  <meta name="description" content="내 위치의 오늘 일기예보로 계산하는 무료 계산기: 빨래가 몇 시에 마르는지, 얼마나 걸리는지, 그 전에 비가 오는지 알려 드립니다.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="빨래 건조 시간 계산기">
   <meta property="og:title" content="빨래 마르는 시간은 얼마나 걸릴까? 빨래 건조 시간 계산기">
-  <meta property="og:description" content="오늘 빨래가 마를까? 내 위치의 일기예보(기온, 습도, 바람, 비)로 빨랫줄에 넌 빨래가 마르는 데 얼마나 걸리는지, 언제 걷으면 되는지 알아보세요.">
+  <meta property="og:description" content="내 위치의 오늘 일기예보로 계산하는 무료 계산기: 빨래가 몇 시에 마르는지, 얼마나 걸리는지, 그 전에 비가 오는지 알려 드립니다.">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/ko/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-ko.png">
@@ -68,7 +68,7 @@
     "name": "빨래 건조 시간 계산기",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/ko/",
-    "description": "오늘 빨래가 마를까? 내 위치의 일기예보(기온, 습도, 바람, 비)로 빨랫줄에 넌 빨래가 마르는 데 얼마나 걸리는지, 언제 걷으면 되는지 알아보세요.",
+    "description": "내 위치의 오늘 일기예보로 계산하는 무료 계산기: 빨래가 몇 시에 마르는지, 얼마나 걸리는지, 그 전에 비가 오는지 알려 드립니다.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "빨랫줄에 넌 빨래는 마르는 데 얼마나 걸리나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "따뜻하고 바람이 부는 날에는 보통 몇 시간이면 되고, 서늘하고 습한 날에는 훨씬 오래 걸립니다. 일기예보 버튼을 누르면 오늘 빨래가 언제 마를지 볼 수 있습니다."
+          "text": "따뜻하고 바람이 약간 부는 날에는 티셔츠가 약 2~3시간, 수건이 4~6시간, 청바지가 6~9시간이면 마릅니다. 서늘하고 습하면 하루 이상 걸릴 수 있습니다. 일기예보 버튼을 누르면 오늘 빨래가 언제 마를지 볼 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "티셔츠와 청바지 마르는 시간은?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "따뜻하고(25°C) 바람이 약간 부는 날에는 티셔츠가 약 2~3시간, 청바지가 약 6~9시간 걸립니다. 솔기와 허리 부분에 물이 더 많이 남기 때문입니다. 계산기는 내 위치의 날씨에 맞는 시간을 알려 줍니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "햇볕에 널면 빨래가 얼마 만에 마르나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "그늘보다 훨씬 빨리 마릅니다. 햇볕이 잘 드는 바깥쪽 빨랫줄에서는 티셔츠가 약 1시간, 청바지가 2~3시간 만에 마를 수 있습니다. 안쪽 빨랫줄의 빨래는 그늘이 져서 더 오래 걸립니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "겨울 빨래 마르는 시간은?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "5°C 야외에서는 티셔츠가 약 10시간 이상, 수건이나 청바지는 하루에서 이틀 걸립니다. 0°C 아래에서는 빨래가 얼지만 그래도 천천히 마릅니다. 실내에서는 \"실내 건조\"를 켜고 계산해 보세요."
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">빨랫줄에 넌 빨래는 마르는 데 얼마나 걸리나요?</h2>
-      <p data-i18n="answer">따뜻하고 바람이 부는 날에는 보통 몇 시간이면 되고, 서늘하고 습한 날에는 훨씬 오래 걸립니다. 일기예보 버튼을 누르면 오늘 빨래가 언제 마를지 볼 수 있습니다.</p>
+      <p data-i18n="answer">따뜻하고 바람이 약간 부는 날에는 티셔츠가 약 2~3시간, 수건이 4~6시간, 청바지가 6~9시간이면 마릅니다. 서늘하고 습하면 하루 이상 걸릴 수 있습니다. 일기예보 버튼을 누르면 오늘 빨래가 언제 마를지 볼 수 있습니다.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">자주 묻는 질문</h2></summary>
         <div class="body" data-faq-list>
+          <h3>티셔츠와 청바지 마르는 시간은?</h3>
+          <p>따뜻하고(25°C) 바람이 약간 부는 날에는 티셔츠가 약 2~3시간, 청바지가 약 6~9시간 걸립니다. 솔기와 허리 부분에 물이 더 많이 남기 때문입니다. 계산기는 내 위치의 날씨에 맞는 시간을 알려 줍니다.</p>
+          <h3>햇볕에 널면 빨래가 얼마 만에 마르나요?</h3>
+          <p>그늘보다 훨씬 빨리 마릅니다. 햇볕이 잘 드는 바깥쪽 빨랫줄에서는 티셔츠가 약 1시간, 청바지가 2~3시간 만에 마를 수 있습니다. 안쪽 빨랫줄의 빨래는 그늘이 져서 더 오래 걸립니다.</p>
+          <h3>겨울 빨래 마르는 시간은?</h3>
+          <p>5°C 야외에서는 티셔츠가 약 10시간 이상, 수건이나 청바지는 하루에서 이틀 걸립니다. 0°C 아래에서는 빨래가 얼지만 그래도 천천히 마릅니다. 실내에서는 "실내 건조"를 켜고 계산해 보세요.</p>
           <h3>내 빨래의 두께는 얼마인가요?</h3>
           <p>수건, 겨울 옷, 청바지의 두께는 2 mm입니다. 티셔츠는 1 mm입니다. 기능성 티셔츠의 유효 두께는 0.5 mm입니다. 널 때 옷이 살짝 접혀 있으면(예: 소매 근처) 유효 두께가 두 배가 됩니다.</p>
           <h3>실내에서 말릴 때는 기온과 습도를 얼마로 입력하나요?</h3>

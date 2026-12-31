@@ -64,7 +64,7 @@ for (const url of ['/', '/index.html']) {
     const l = await language(page);
     assert.equal(l.lang, 'en');
     assert.equal(l.dir, '');
-    assert.equal(l.title, 'How Long Do Clothes Take to Dry on a Clothesline? Calculator');
+    assert.equal(l.title, 'How Long Do Clothes Take to Air Dry? Calculator by Weather');
     assert.equal(l.heading, 'Clothesline drying time calculator');
     assert.equal(await page.textContent('.lang[aria-current="page"]'), 'English');
     assert.equal(await page.textContent('.lang-current'), 'English');
@@ -179,7 +179,7 @@ test('the Hebrew page has its own Hebrew structured data and share preview', asy
     [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent)));
   assert.deepEqual(data.map(d => d['@type']), ['WebApplication', 'FAQPage']);
   assert.equal(data[0].url, 'https://bambiker.github.io/drycloth/he/');
-  assert.equal(data[1].mainEntity.length, 10);
+  assert.equal(data[1].mainEntity.length, 13);
   assert.equal(await page.getAttribute('meta[property="og:url"]', 'content'), 'https://bambiker.github.io/drycloth/he/');
   assert.equal(await page.getAttribute('meta[property="og:locale"]', 'content'), 'he_IL');
   await page.close();

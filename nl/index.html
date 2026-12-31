@@ -3,7 +3,7 @@
 <html lang="nl" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wordt mijn was vandaag droog? Bereken hoe lang de was aan de lijn nodig heeft en wanneer je hem kunt binnenhalen, op basis van de weersverwachting voor jouw locatie: temperatuur, luchtvochtigheid, wind en regen.">
+  <meta name="description" content="Gratis rekenhulp met de weersverwachting van vandaag voor jouw locatie: hoe laat is de was droog, hoe lang duurt het en gaat het eerst nog regenen?">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Droogtijd berekenen voor de was aan de lijn">
   <meta property="og:title" content="Hoe lang duurt het voordat de was droog is aan de waslijn? Rekenhulp">
-  <meta property="og:description" content="Wordt mijn was vandaag droog? Bereken hoe lang de was aan de lijn nodig heeft en wanneer je hem kunt binnenhalen, op basis van de weersverwachting voor jouw locatie: temperatuur, luchtvochtigheid, wind en regen.">
+  <meta property="og:description" content="Gratis rekenhulp met de weersverwachting van vandaag voor jouw locatie: hoe laat is de was droog, hoe lang duurt het en gaat het eerst nog regenen?">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/nl/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-nl.png">
@@ -68,7 +68,7 @@
     "name": "Droogtijd berekenen voor de was aan de lijn",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/nl/",
-    "description": "Wordt mijn was vandaag droog? Bereken hoe lang de was aan de lijn nodig heeft en wanneer je hem kunt binnenhalen, op basis van de weersverwachting voor jouw locatie: temperatuur, luchtvochtigheid, wind en regen.",
+    "description": "Gratis rekenhulp met de weersverwachting van vandaag voor jouw locatie: hoe laat is de was droog, hoe lang duurt het en gaat het eerst nog regenen?",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "Hoe lang duurt het voordat de was droog is aan de lijn?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Meestal een paar uur op een warme dag met een briesje, en veel langer als het koel en vochtig is. Druk op de knop voor de weersverwachting om te zien wanneer je was vandaag droog is."
+          "text": "Op een warme dag met een licht briesje droogt een T-shirt in ongeveer 2–3 uur, een handdoek in 4–6 en een spijkerbroek in 6–9. Als het koel en vochtig is, kan het een dag of langer duren. Druk op de knop voor de weersverwachting om te zien wanneer je was vandaag droog is."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe lang duurt het voordat een T-shirt en een spijkerbroek droog zijn?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Op een warme dag (25 °C) met een licht briesje duurt het bij een T-shirt ongeveer 2–3 uur en bij een spijkerbroek ongeveer 6–9, omdat de naden en de tailleband meer water vasthouden. De rekenhulp geeft de tijd voor het weer bij jou."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe lang duurt het voordat de was droog is in de zon?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Veel korter dan in de schaduw. Aan een buitenste lijn in de volle zon kan een T-shirt in ongeveer een uur droog zijn en een spijkerbroek in 2–3 uur. Aan de binnenste lijnen hangt de was in de schaduw en duurt het langer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe lang duurt het voordat de was buiten droogt in de winter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bij 5 °C duurt het bij een T-shirt ongeveer 10 uur of langer, en bij een handdoek of spijkerbroek een tot twee dagen. Onder 0 °C bevriest de was, maar hij droogt toch, langzaam."
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">Hoe lang duurt het voordat de was droog is aan de lijn?</h2>
-      <p data-i18n="answer">Meestal een paar uur op een warme dag met een briesje, en veel langer als het koel en vochtig is. Druk op de knop voor de weersverwachting om te zien wanneer je was vandaag droog is.</p>
+      <p data-i18n="answer">Op een warme dag met een licht briesje droogt een T-shirt in ongeveer 2–3 uur, een handdoek in 4–6 en een spijkerbroek in 6–9. Als het koel en vochtig is, kan het een dag of langer duren. Druk op de knop voor de weersverwachting om te zien wanneer je was vandaag droog is.</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">Vragen en antwoorden</h2></summary>
         <div class="body" data-faq-list>
+          <h3>Hoe lang duurt het voordat een T-shirt en een spijkerbroek droog zijn?</h3>
+          <p>Op een warme dag (25 °C) met een licht briesje duurt het bij een T-shirt ongeveer 2–3 uur en bij een spijkerbroek ongeveer 6–9, omdat de naden en de tailleband meer water vasthouden. De rekenhulp geeft de tijd voor het weer bij jou.</p>
+          <h3>Hoe lang duurt het voordat de was droog is in de zon?</h3>
+          <p>Veel korter dan in de schaduw. Aan een buitenste lijn in de volle zon kan een T-shirt in ongeveer een uur droog zijn en een spijkerbroek in 2–3 uur. Aan de binnenste lijnen hangt de was in de schaduw en duurt het langer.</p>
+          <h3>Hoe lang duurt het voordat de was buiten droogt in de winter?</h3>
+          <p>Bij 5 °C duurt het bij een T-shirt ongeveer 10 uur of langer, en bij een handdoek of spijkerbroek een tot twee dagen. Onder 0 °C bevriest de was, maar hij droogt toch, langzaam.</p>
           <h3>Hoe dik is mijn was?</h3>
           <p>Handdoeken, dikke truien of spijkerbroeken zijn 2 mm dik. T-shirts zijn 1 mm dik. Sneldrogende sportshirts hebben een effectieve dikte van 0,5 mm. Hangt een kledingstuk een beetje dubbel (bijvoorbeeld bij de mouwen), dan verdubbelt de effectieve dikte.</p>
           <h3>Welke temperatuur en luchtvochtigheid vul ik in als ik binnen droog?</h3>

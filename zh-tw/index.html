@@ -3,7 +3,7 @@
 <html lang="zh-TW" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="今天洗的衣服曬得乾嗎？依照您所在地的天氣預報（氣溫、濕度、風速和降雨），算出衣服要曬多久、什麼時候可以收衣服。">
+  <meta name="description" content="免費計算器，依照您所在地今天的天氣預報計算：衣服幾點會乾、要曬多久，以及曬乾前會不會下雨。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="曬衣服曬乾時間計算器">
   <meta property="og:title" content="衣服曬在曬衣繩上要多久才會乾？曬乾時間計算器">
-  <meta property="og:description" content="今天洗的衣服曬得乾嗎？依照您所在地的天氣預報（氣溫、濕度、風速和降雨），算出衣服要曬多久、什麼時候可以收衣服。">
+  <meta property="og:description" content="免費計算器，依照您所在地今天的天氣預報計算：衣服幾點會乾、要曬多久，以及曬乾前會不會下雨。">
   <meta property="og:url" content="https://bambiker.github.io/drycloth/zh-tw/">
   <!-- share-en.png and share-he.png are made by scripts/make-share-image.js -->
   <meta property="og:image" content="https://bambiker.github.io/drycloth/share-zh-tw.png">
@@ -68,7 +68,7 @@
     "name": "曬衣服曬乾時間計算器",
     "alternateName": "Clothesline drying time calculator",
     "url": "https://bambiker.github.io/drycloth/zh-tw/",
-    "description": "今天洗的衣服曬得乾嗎？依照您所在地的天氣預報（氣溫、濕度、風速和降雨），算出衣服要曬多久、什麼時候可以收衣服。",
+    "description": "免費計算器，依照您所在地今天的天氣預報計算：衣服幾點會乾、要曬多久，以及曬乾前會不會下雨。",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (web browser)",
     "inLanguage": [
@@ -120,7 +120,31 @@
         "name": "衣服曬在曬衣繩上要多久才會乾？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "天氣溫暖又有風時，通常幾個小時就乾了；天氣涼、濕度高時則要久得多。按下天氣預報按鈕，看看今天的衣服幾點會乾。"
+          "text": "天氣溫暖、有微風時，T恤大約2–3小時會乾，毛巾4–6小時，牛仔褲6–9小時。天氣涼、濕度高時，可能需要一天或更久。按下天氣預報按鈕，看看今天的衣服幾點會乾。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "T恤和牛仔褲要曬多久才會乾？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "天氣溫暖（25°C）、有微風時，T恤大約需要2–3小時，牛仔褲大約6–9小時，因為縫線和褲頭含的水較多。計算器會依照您所在地的天氣算出時間。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "衣服在太陽下曬多久會乾？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "比在陰涼處快得多。在陽光充足的外側曬衣繩上，T恤大約一小時就可能乾，牛仔褲2–3小時。內側曬衣繩上的衣服曬不到太陽，需要更久。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "冬天在室外曬衣服多久會乾？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "5°C時，T恤大約需要10小時或更久，毛巾或牛仔褲需要一到兩天。0°C以下衣服會結冰，但還是會慢慢變乾。"
         }
       },
       {
@@ -809,7 +833,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
 
     <section class="answer">
       <h2 data-i18n="answerq">衣服曬在曬衣繩上要多久才會乾？</h2>
-      <p data-i18n="answer">天氣溫暖又有風時，通常幾個小時就乾了；天氣涼、濕度高時則要久得多。按下天氣預報按鈕，看看今天的衣服幾點會乾。</p>
+      <p data-i18n="answer">天氣溫暖、有微風時，T恤大約2–3小時會乾，毛巾4–6小時，牛仔褲6–9小時。天氣涼、濕度高時，可能需要一天或更久。按下天氣預報按鈕，看看今天的衣服幾點會乾。</p>
     </section>
 
     <section class="info">
@@ -827,6 +851,12 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       <details data-section="faq">
         <summary><span class="emoji" aria-hidden="true">❓</span><h2 data-i18n="faq">常見問題</h2></summary>
         <div class="body" data-faq-list>
+          <h3>T恤和牛仔褲要曬多久才會乾？</h3>
+          <p>天氣溫暖（25°C）、有微風時，T恤大約需要2–3小時，牛仔褲大約6–9小時，因為縫線和褲頭含的水較多。計算器會依照您所在地的天氣算出時間。</p>
+          <h3>衣服在太陽下曬多久會乾？</h3>
+          <p>比在陰涼處快得多。在陽光充足的外側曬衣繩上，T恤大約一小時就可能乾，牛仔褲2–3小時。內側曬衣繩上的衣服曬不到太陽，需要更久。</p>
+          <h3>冬天在室外曬衣服多久會乾？</h3>
+          <p>5°C時，T恤大約需要10小時或更久，毛巾或牛仔褲需要一到兩天。0°C以下衣服會結冰，但還是會慢慢變乾。</p>
           <h3>我的衣服有多厚？</h3>
           <p>毛巾、厚的冬季衣物或牛仔褲的厚度約為 2 mm。T恤的厚度約為 1 mm。排汗衫的有效厚度約為 0.5 mm。如果晾的時候衣服有點疊在一起（例如袖子附近），有效厚度就會加倍。</p>
           <h3>在室內晾衣服，氣溫和濕度該填多少？</h3>
