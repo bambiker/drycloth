@@ -620,6 +620,55 @@ input[type="datetime-local"]:focus { border-color: var(--navy-2); outline: none;
 }
 #statusmsg:empty { display: none; }
 
+/* the living clothesline: the answer over a drawing of the forecast, then the times and the items (live.js) */
+#liveart, .live .scene, .live .hero .subtitle, .live-more { display: none; }
+.live #liveart { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .hero { height: clamp(480px, 64vh, 620px); padding: 52px 16px 0; background: #2f7fcc; overflow: visible; }
+.live .hero h1 { position: relative; margin: 0 auto; max-width: none; font-size: 1rem; font-weight: 500; }
+.live .calc { margin-top: -20px; }
+.live-answer { position: relative; text-shadow: 0 1px 10px rgba(8, 18, 60, 0.5); }
+.live-answer p { margin: 0; }
+#ans { margin-top: 4px; }
+#ans span { display: block; font-size: 1.1rem; font-weight: 500; line-height: 1.2; }
+#ans b { display: block; font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+#ans b.words { font-size: 1.5rem; margin: 8px auto; max-width: 24ch; }
+#why { font-size: 1.05rem; font-weight: 500; }
+.live-pill { position: absolute; inset-inline: 0; bottom: 34px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+#liveclock { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+.live-pill span, .live-pill button { background: rgba(16, 26, 74, 0.8); color: #fff; border-radius: 99px; }
+.live-pill span { padding: 9px 16px; font-size: 0.95rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.live-pill button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; cursor: pointer; }
+.live-answer[hidden], .live-pill[hidden] { display: none; }
+#live h2 { font-size: 1.1rem; margin: 20px 0 8px; }
+#livenotes { list-style: none; margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--tile); border: 1px solid var(--line); }
+#livenotes:empty { display: none; }
+#livenotes li + li { margin-top: 6px; }
+.live-when { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.live-what { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.live-when button, .live-what button {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px;
+  min-height: 44px; padding: 12px 6px; font: inherit; line-height: 1.25; color: var(--text); text-align: center;
+  background: var(--tile); border: 2px solid var(--line); border-radius: 16px; cursor: pointer; overflow-wrap: anywhere;
+}
+.live-when b { font-size: 1.3rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.live-when small { min-height: 1.2em; font-size: 0.85rem; color: var(--muted); }
+.live-when button[aria-pressed="true"] { background: var(--navy-2); border-color: var(--sun); color: #fff; }
+.live-when button[aria-pressed="true"] small { color: #d5dcf8; }
+.live-what button { border-top: 6px solid var(--c); }
+.live-what b { font-variant-numeric: tabular-nums; }
+.live-what button[aria-pressed="false"] { opacity: 0.55; border-top-color: var(--line); }
+.live-other { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; }
+.live-other input { width: auto; flex: 0 1 240px; }
+.live-send { margin-top: 20px; background: #25d366; color: #06281a; font-weight: 700; }
+.live-send:hover { background: #1fbd5a; }
+.live-send[hidden] { display: none; }
+#liveinstall { text-align: center; }
+.live .install { background: var(--tile); color: var(--link); border: 1px solid var(--line); margin-top: 12px; }
+.live #find-me { margin-top: 14px; padding: 10px; font-size: 0.95rem; background: none; color: var(--link); box-shadow: none; border: 1.5px solid var(--line); }
+.live .live-more { display: block; width: 100%; min-height: 44px; margin-top: 14px; font: inherit; font-weight: 500; color: var(--link); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.live:not(.more) #manual { display: none; }
+@media (max-width: 520px) { .live-what { grid-template-columns: 1fr 1fr; } .live-when { gap: 6px; } .live-when button { padding: 10px 4px; } .live-when b { font-size: 1.12rem; } }
+
 /* information, folded */
 .info { margin: 28px 0; }
 .info details {
@@ -699,6 +748,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
     </script>
     <script type="text/javascript" src="../calc.js"></script>
     <header class="hero">
+      <svg id="liveart" aria-hidden="true"></svg>
       <nav class="langs" aria-label="Language">
         <details>
           <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg><span class="lang-current">Türkçe</span></summary>
@@ -764,10 +814,23 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
         <g transform="translate(379.5 16.5) scale(0.3)"><path d="M-7,0 H7 V34 Q7,44 -3,44 H-20 Q-26,44 -26,38 Q-26,32 -18,31 L-7,30 Z" fill="#2ec4b6"/><rect x="-3" y="-6" width="6" height="12" rx="1" fill="#8d6e63"/></g>
         <line x1="400" y1="52" x2="384.4" y2="43" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><line x1="400" y1="52" x2="423.4" y2="38.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="400" cy="52" r="4" fill="#ffffff"/>
       </svg>
+      <div class="live-answer" id="liveanswer" hidden><p id="ans" role="status"></p><p id="why"></p></div>
+      <div class="live-pill" id="livepill" hidden><span id="liveclock"><bdi></bdi><bdi></bdi><bdi></bdi></span><button type="button" id="liveplay" data-live="lplay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button></div>
     </header>
 
     <main class="wrap">
     <section class="calc">
+      <!-- shown with the forecast, filled by live.js -->
+      <div id="live" hidden>
+        <ul id="livenotes"></ul>
+        <h2 data-i18n="hangtime">Çamaşırı ne zaman asıyorsunuz?</h2>
+        <div class="live-when" id="livewhen"></div>
+        <label class="live-other"><span data-live="lother"></span> <input type="datetime-local" id="liveat"></label>
+        <h2 data-live="lwhat"></h2>
+        <div class="live-what" id="livewhat"></div>
+        <a class="button live-send" id="livesend" href="https://wa.me/" target="_blank" rel="noopener" data-live="lsend"></a>
+        <div id="liveinstall"></div>
+      </div>
       <button class="button sun" id="find-me">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
         <b data-i18n="findme">Hava tahminindeki sıcaklık ve nemi kullan</b>
@@ -785,6 +848,8 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
       </div>
       <small class="note" data-i18n="sunnote">Doğrudan güneş yalnızca hava tahminiyle hesaba katılır. Birden fazla ip varsa içteki ipler genellikle dıştakilerin gölgesinde kalır; onlar için kapalı bırakmak daha iyidir.</small>
 
+      <button type="button" class="live-more" id="livemore" aria-expanded="false" aria-controls="manual" data-live="lmore"></button>
+      <div id="manual">
       <div class="fields">
         <div class="field temp">
           <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span>
@@ -828,6 +893,7 @@ footer .button { display: inline-flex; width: auto; padding: 10px 26px; font-siz
         <span class="result-label" data-i18n="dryingtime">Kuruma süresi:</span>
         <span id="result" data-i18n="placeholder">Bilgileri girin ve “Hesapla”ya basın</span>
         <div id="statusmsg"></div>
+      </div>
       </div>
     </section>
 
@@ -959,6 +1025,7 @@ document.querySelectorAll('details[data-section]').forEach(function(details) {
 document.querySelectorAll('input[name="units"]').forEach(radio => {
   radio.addEventListener('change', function() {
     setUnits(this.value, true);
+    if (window.updateLive) {updateLive();}
     track("units", { units: this.value });
   });
 });
@@ -976,6 +1043,7 @@ document.getElementById("btncalc").addEventListener("click",doCalc);
   document.getElementById(id).addEventListener("input", function() {
     document.querySelector('#useforecast').checked = false;
     if (id !== "wind") {indoorAverage = false;}
+    if (window.updateLive) {updateLive();}
     if (this.value !== "") {recalcIfReady();}
   });
 });
@@ -1055,6 +1123,7 @@ document.getElementById("hangnow").addEventListener("click", function() {
 
 // recalculate right away when there is something to calculate (the forecast, or the weather typed in)
 function recalcIfReady() {
+  if (window.updateLive) {updateLive();}
   if (weekt2 && document.querySelector('#useforecast').checked) {doCalc(); return;}
   if (document.getElementById("temp").value !== "" && document.getElementById("humid").value !== "") {doCalc();}
 }
@@ -1210,7 +1279,14 @@ function showHangingTime() {
           status.textContent = '';
           if (document.querySelector('#indoor').checked) {applyIndoorAverage();}
           doCalc();
-          showHangingTime();
+          // the answer is in the header; indoors, the hanging time and the result
+          if (window.updateLive) {updateLive();}
+          if (document.body.classList.contains("live")) {
+            var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+          } else {showHangingTime();}
+          // the place (about 1 km) is kept in this browser only, for the next visit (live.js)
+          try {localStorage.setItem("place", JSON.stringify([+latitude.toFixed(2), +longitude.toFixed(2)]));} catch (e) {}
         }
 
         function error() {
@@ -1237,5 +1313,6 @@ function showHangingTime() {
       });
     </script>
 
+    <script src="../live.js"></script>
   </body>
 </html>
